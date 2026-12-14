@@ -1,5 +1,5 @@
 // Offline support: keeps the app, its runtime and the course data on the phone.
-const CACHE = 'mein-deutsch-v1';
+const CACHE = 'mein-deutsch-v2';
 const CORE = ['./', './index.html', './config.js', './manifest.webmanifest', './_runtime/react.js', './_runtime/react-dom.js', './_runtime/support.js', './assets/9af46b886407eadfe404eb5ac905bf93.json', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {
