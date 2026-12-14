@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deutsch lernen – A1 &amp; A2</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F6F3EE;color:#2A2622;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#7A4D6E}a:hover{color:#573650}
+*{box-sizing:border-box}
+.lv-a1{--acc:#46705A;--accSoft:#E6EEE8;--accInk:#2F4D3D}
+.lv-a2{--acc:#7A4D6E;--accSoft:#F1E7EE;--accInk:#573650}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;letter-spacing:-0.01em}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:14px 24px;background:#2A2622;color:#F6F3EE}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--acc);display:flex;align-items:center;justify-content:center}
+.brand b{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700}
+.brand span{font-size:13px;color:#C9C1B5}
+.seg{display:flex;gap:4px;background:#3B3631;border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;color:#E3DDD4;padding:8px 12px;border-radius:9px;min-height:40px;font-weight:600;font-size:14px}
+.seg button.on{background:#FFFFFF;color:#2A2622}
+.seg button small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.shell{display:flex;flex-wrap:wrap;gap:24px;max-width:1320px;margin:0 auto;padding:24px;width:100%}
+.side{flex:1 1 210px;max-width:250px;display:flex;flex-direction:column;gap:3px}
+.side button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:12px;min-height:46px}
+.side button:hover{background:#EFEAE2}
+.side button.on{background:var(--acc);color:#FFFFFF}
+.side button.on .de{color:#EDE6DC}
+.dot{width:10px;height:10px;border-radius:999px;flex:none}
+.side button.on .dot{background:#FFFFFF !important}
+.side .lbl{font-weight:600;font-size:15px}
+.side .de{display:block;font-size:12px;color:#6B645B;font-weight:500}
+.badge{margin-left:auto;background:#A5523A;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:2px 8px}
+.main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.card{background:#FFFFFF;border-radius:18px;padding:22px;box-shadow:0 1px 3px rgba(42,38,34,.07)}
+.hero{background:var(--acc);color:#FFFFFF;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.muted{color:#6B645B}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B645B}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.stat{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:"Space Grotesk",sans-serif;font-size:30px}
+.track{height:7px;background:rgba(42,38,34,.09);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--acc)}
+.lcard{text-align:left;border:0;background:#FFFFFF;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:160px;transition:transform .12s ease}
+.lcard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(42,38,34,.10)}
+.lnum{align-self:flex-start;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;color:#FFFFFF;border-radius:999px;padding:4px 10px;background:var(--acc)}
+.lcard h3{font-size:19px}
+.qa{color:#FFFFFF;min-height:104px}
+.qa .muted{color:#F6F1EA}
+.tr{font-size:14px;color:#4A443D}
+.tr.sq{color:#6B645B;font-style:italic}
+.meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#5A544B;margin-top:auto}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:600;min-height:46px;background:var(--acc);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:#EFEAE2;color:#2A2622}
+.btn.disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills button{border:1px solid #DDD5C8;background:#FFFFFF;border-radius:999px;padding:8px 14px;min-height:42px;font-weight:600;font-size:14px}
+.pills button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.input,select{font:inherit;border:1px solid #D8D0C3;background:#fff;border-radius:12px;padding:10px 12px;min-height:46px;color:#2A2622;max-width:100%}
+.input{flex:1 1 220px}
+.wlist{display:flex;flex-direction:column}
+.wrow{display:grid;grid-template-columns:44px minmax(150px,1.3fr) minmax(120px,1fr) minmax(120px,1fr) auto;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #EEE8DF}
+.wrow:last-child{border-bottom:0}
+.wd{font-size:17px}
+.wd strong{font-weight:600}
+.pl{display:block;font-size:12px;color:#6B645B}
+.art{font-weight:700;margin-right:4px}
+.art.m{color:#4A5F8C}.art.f{color:#A5523A}.art.n{color:#4A7058}.art.mf{color:#7A4D6E}
+.ico{width:40px;height:40px;border-radius:999px;border:0;background:var(--accSoft);color:var(--accInk);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ico:hover{filter:brightness(.96)}
+.known{border:1px solid #D8D0C3;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:38px}
+.known.yes{background:#E6EEE6;border-color:#B7CCBC;color:#34523F}
+.flash{min-height:300px;border:0;border-radius:24px;background:#FFFFFF;box-shadow:0 4px 18px rgba(42,38,34,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center;width:100%;border-top:8px solid var(--acc)}
+.flash .big{font-family:"Space Grotesk",sans-serif;font-size:40px;font-weight:700;line-height:1.15}
+.flash .big2{font-size:24px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;border:2px solid #E6DFD4;background:#fff;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:500;min-height:54px}
+.opt:hover{border-color:var(--acc)}
+.opt.picked{border-color:var(--acc);background:var(--accSoft)}
+.opt.right{border-color:#4A7058;background:#E6EEE6}
+.opt.wrong{border-color:#A5523A;background:#F6E6DD}
+.opt.art-m{color:#4A5F8C;font-weight:700}.opt.art-f{color:#A5523A;font-weight:700}.opt.art-n{color:#4A7058;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.prompt{font-family:"Space Grotesk",sans-serif;font-size:30px;font-weight:700;line-height:1.2}
+.prompt.small{font-size:22px}
+.reading{white-space:pre-line;background:#FAF7F2;border-radius:14px;padding:18px;line-height:1.6;font-size:16px}
+.fb{border-radius:12px;padding:14px 16px;font-weight:600}
+.fb.ok{background:#E6EEE6;color:#34523F}
+.fb.bad{background:#F6E6DD;color:#7A3826}
+.tok{border:1px solid #D8D0C3;background:#fff;border-radius:12px;padding:10px 14px;font-weight:600;min-height:44px;font-size:16px}
+.tok:hover{border-color:var(--acc)}
+.tok.used{opacity:.3}
+.built{min-height:58px;border:2px dashed var(--acc);background:var(--accSoft);border-radius:14px;padding:14px;font-size:20px;font-weight:600;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;background:var(--accSoft);color:var(--accInk);padding:9px 12px;font-weight:700;font-size:13px}
+td{padding:9px 12px;border-top:1px solid #EEE8DF}
+.tbl{overflow-x:auto;border:1px solid #EEE8DF;border-radius:14px}
+.tip{background:#F5ECD7;border-radius:14px;padding:14px 16px;color:#5E4310}
+.ex{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #EEE8DF}
+.topic{display:flex;flex-direction:column;gap:4px;text-align:left;border:0;background:#fff;border-radius:14px;padding:14px 16px;min-height:44px;box-shadow:0 1px 3px rgba(42,38,34,.07)}
+.topic:hover{box-shadow:0 6px 18px rgba(42,38,34,.10)}
+.ok{color:#4A7058}.bad{color:#A5523A}
+.chip{display:inline-block;background:var(--accSoft);color:var(--accInk);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.chip.bad{background:#F6E6DD;color:#7A3826}
+.mnum{width:34px;height:34px;border-radius:10px;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif}
+@media (max-width:760px){
+.top{padding:12px 14px;gap:10px}.brand span{display:none}
+.top .seg:last-child{width:100%}.top .seg:last-child button{flex:1}
+.shell{padding:12px;gap:12px}
+.side{max-width:none;flex:1 1 100%;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:4px;scrollbar-width:none}
+.side button{flex:none;min-height:42px;padding:8px 14px;background:#fff;border-radius:999px}
+.side .de{display:none}
+.card{padding:16px;border-radius:16px}.hero{padding:20px}
+.wrow{grid-template-columns:40px 1fr auto;row-gap:2px}.wrow > *{grid-column:2 / 4}.wrow > .ico{grid-column:1;grid-row:1 / span 3}.wrow > .wd{grid-column:2;grid-row:1}.wrow > :last-child{grid-column:3;grid-row:1}
+.prompt{font-size:24px}.flash{min-height:240px;padding:22px}.flash .big{font-size:30px}
+h1{font-size:26px !important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lcard{min-height:130px;padding:14px}
+}
+</style>
+</helmet>
+<div class="{{ lvCls }}" style="min-height: 100vh; display: flex; flex-direction: column">
+<header class="top">
+<div class="brand"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2"></path><path d="M8 8h6M8 12h4"></path></svg></span><b>Mein Deutsch</b><span>German · English · Shqip</span></div>
+<div class="seg" role="group" aria-label="Level"><sc-for list="{{ levelTabs }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}<small>{{ t.sub }}</small></button></sc-for></div>
+<div class="seg" role="group" aria-label="Translation language"><sc-for list="{{ langTabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+</header>
+
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div class="shell"><div class="card main">Loading your books…</div></div></sc-if>
+<sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div class="shell"><div class="card main">Could not load the course data. {{ err }}</div></div></sc-if>
+
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+<div class="shell">
+<nav class="side" aria-label="Sections">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="11"><button class="{{ n.cls }}" onClick="{{ n.go }}"><span class="dot" style="{{ n.dot }}"></span><span><span class="lbl">{{ n.label }}</span><span class="de">{{ n.de }}</span></span><sc-if value="{{ n.hasBadge }}"><span class="badge">{{ n.badge }}</span></sc-if></button></sc-for>
+</nav>
+<main class="main">
+
+<!-- HOME -->
+<sc-if value="{{ is_home }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ syncOn }}" hint-placeholder-val="{{ true }}">
+<section class="card row" style="gap: 10px">
+<sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 14px">☁️ Progress synced as <strong>{{ userEmail }}</strong> · {{ syncMsg }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ signOut }}">Sign out</button></sc-if>
+<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}"><label for="authmail" class="kicker" style="width: 100%">Sign in to keep your progress on every device</label><input id="authmail" class="input" type="email" autocomplete="email" placeholder="you@example.com" value="{{ authEmail }}" onChange="{{ onAuthEmail }}" onKeyDown="{{ onAuthKey }}"><button class="btn" onClick="{{ sendLink }}">Send sign-in link</button><sc-if value="{{ hasAuthMsg }}"><span class="muted" style="font-size: 14px; width: 100%">{{ authMsg }}</span></sc-if></sc-if>
+</section>
+</sc-if>
+<section class="hero">
+<div class="kicker" style="color: #FFFFFF; opacity: .85">Willkommen zurück · Welcome back · Mirë se u ktheve</div>
+<h1 style="font-size: 40px">{{ lvName }}</h1>
+<div style="font-size: 15px; opacity: .9">{{ books }}</div>
+</section>
+<div class="grid"><sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div class="stat" style="{{ s.st }}"><b style="{{ s.vs }}">{{ s.v }}</b><span style="font-size: 14px; color: #4A443D">{{ s.l }}</span><div class="track"><i style="{{ s.bar }}"></i></div></div></sc-for></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="kicker">Wort des Tages · Word of the day</div>
+<div class="row" style="gap: 16px"><button class="ico" onClick="{{ wotd.speak }}" aria-label="Listen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg></button>
+<div style="display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700"><span class="art {{ wotd.artCls }}">{{ wotd.a }}</span> {{ wotd.d }}</div><sc-if value="{{ showEn }}"><div class="tr">🇬🇧 {{ wotd.e }}</div></sc-if><sc-if value="{{ showSq }}"><div class="tr sq">{{ wotd.s }}</div></sc-if><div class="muted" style="font-size: 12px">{{ wotdLesson }}</div></div></div>
+</section>
+<div class="grid"><sc-for list="{{ quick }}" as="q" hint-placeholder-count="4"><button class="lcard qa" style="{{ q.st }}" onClick="{{ q.go }}"><h3>{{ q.t }}</h3><span class="muted" style="font-size: 14px">{{ q.s }}</span></button></sc-for></div>
+<h2 style="font-size: 22px">Lessons</h2>
+<div class="grid"><sc-for list="{{ lessonCards }}" as="l" hint-placeholder-count="7"><button class="lcard" style="{{ l.tintStyle }}" onClick="{{ l.open }}"><span class="lnum" style="{{ l.chipStyle }}">LEKTION {{ l.num }} · {{ l.book }}</span><h3>{{ l.de }}</h3><sc-if value="{{ l.showEn }}"><span class="tr">{{ l.en }}</span></sc-if><sc-if value="{{ l.showSq }}"><span class="tr sq">{{ l.sq }}</span></sc-if><div class="meta"><span>{{ l.count }}</span><span>{{ l.grammarN }}</span><span>{{ l.pct }} known</span></div><div class="track"><i style="{{ l.bar }}"></i></div></button></sc-for></div>
+</sc-if>
+
+<!-- LESSONS -->
+<sc-if value="{{ is_lessons }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Lektionen</div><h1 style="font-size: 32px">Lessons · {{ lvName }}</h1></div>
+<div class="grid"><sc-for list="{{ lessonCards }}" as="l" hint-placeholder-count="7"><button class="lcard" style="{{ l.tintStyle }}" onClick="{{ l.open }}"><span class="lnum" style="{{ l.chipStyle }}">LEKTION {{ l.num }} · {{ l.book }}</span><h3>{{ l.de }}</h3><sc-if value="{{ l.showEn }}"><span class="tr">{{ l.en }}</span></sc-if><sc-if value="{{ l.showSq }}"><span class="tr sq">{{ l.sq }}</span></sc-if><div class="meta"><span>{{ l.count }}</span><span>{{ l.grammarN }}</span><span>{{ l.pct }} known</span></div><div class="track"><i style="{{ l.bar }}"></i></div></button></sc-for></div>
+</sc-if>
+
+<!-- LESSON DETAIL -->
+<sc-if value="{{ is_lesson }}" hint-placeholder-val="{{ false }}">
+<div class="row"><button class="btn ghost" onClick="{{ back }}">← All lessons</button><sc-if value="{{ hasPrev }}"><button class="btn ghost" onClick="{{ prevL }}">‹ Previous</button></sc-if><sc-if value="{{ hasNext }}"><button class="btn ghost" onClick="{{ nextL }}">Next ›</button></sc-if></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 10px">
+<span class="lnum">LEKTION {{ L.num }} · {{ L.book }}</span>
+<h1 style="font-size: 34px">{{ L.de }}</h1>
+<sc-if value="{{ L.showEn }}"><div class="tr" style="font-size: 17px">{{ L.en }}</div></sc-if><sc-if value="{{ L.showSq }}"><div class="tr sq" style="font-size: 17px">{{ L.sq }}</div></sc-if>
+<div class="kicker" style="margin-top: 8px">You can …</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ L.goals }}" as="g" hint-placeholder-count="4"><li>{{ g.g }}</li></sc-for></ul>
+<div class="row" style="margin-top: 8px"><sc-for list="{{ lActions }}" as="a" hint-placeholder-count="4"><button class="btn" onClick="{{ a.go }}">{{ a.t }}</button></sc-for></div>
+</section>
+<div class="pills"><sc-for list="{{ ltabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<sc-if value="{{ lt_words }}" hint-placeholder-val="{{ true }}"><section class="card wlist"><sc-for list="{{ lWords }}" as="w" hint-placeholder-count="8"><div class="wrow"><button class="ico" onClick="{{ w.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div class="wd"><span class="art {{ w.artCls }}">{{ w.a }}</span><strong>{{ w.d }}</strong><span class="pl">{{ w.pl }}</span></div><div class="trc tr"><sc-if value="{{ w.showEn }}">{{ w.e }}</sc-if></div><div class="trc tr sq"><sc-if value="{{ w.showSq }}">{{ w.s }}</sc-if></div><button class="known {{ w.knownCls }}" onClick="{{ w.toggle }}">{{ w.knownTxt }}</button></div></sc-for></section></sc-if>
+<sc-if value="{{ lt_grammar }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{ lGrammar }}" as="g" hint-placeholder-count="2"><button class="topic" onClick="{{ g.open }}"><strong style="font-size: 17px">{{ g.t }}</strong><span class="muted" style="font-size: 14px">{{ g.s }}</span></button></sc-for></div></sc-if>
+<sc-if value="{{ lt_phrases }}" hint-placeholder-val="{{ false }}"><section class="card wlist"><sc-for list="{{ lPhrases }}" as="p" hint-placeholder-count="5"><div class="ex"><button class="ico" onClick="{{ p.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">{{ p.de }}</strong><sc-if value="{{ p.showEn }}"><span class="tr">{{ p.en }}</span></sc-if><sc-if value="{{ p.showSq }}"><span class="tr sq">{{ p.sq }}</span></sc-if></div></div></sc-for></section></sc-if>
+</sc-if>
+
+<!-- WORDS -->
+<sc-if value="{{ is_words }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Wörter</div><h1 style="font-size: 32px">Vocabulary · {{ lvName }}</h1></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<div class="row"><label for="wsearch" class="kicker" style="width: 100%">Search in German, English or Albanian</label><input id="wsearch" class="input" type="search" placeholder="z. B. Haus, house, shtëpi" value="{{ search }}" onChange="{{ onSearch }}"><select aria-label="Lesson" value="{{ wLesson }}" onChange="{{ onWLesson }}"><sc-for list="{{ lessonOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></div>
+<div class="row"><div class="pills"><sc-for list="{{ kindTabs }}" as="t" hint-placeholder-count="4"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div><div class="pills"><button class="{{ unkCls }}" onClick="{{ toggleUnk }}">Only words I don't know yet</button></div><span class="muted" style="margin-left: auto; font-size: 14px">{{ wCount }}</span></div>
+<div class="row" style="font-size: 13px; gap: 14px"><span><span class="art m">der</span> masculine</span><span><span class="art f">die</span> feminine</span><span><span class="art n">das</span> neuter</span><span class="muted">Pl. = plural</span></div>
+</section>
+<section class="card wlist">
+<sc-if value="{{ noWords }}" hint-placeholder-val="{{ false }}"><p class="muted">No words match.</p></sc-if>
+<sc-for list="{{ wRows }}" as="w" hint-placeholder-count="10"><div class="wrow"><button class="ico" onClick="{{ w.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div class="wd"><span class="art {{ w.artCls }}">{{ w.a }}</span><strong>{{ w.d }}</strong><span class="pl">{{ w.pl }}</span></div><div class="trc tr"><sc-if value="{{ w.showEn }}">{{ w.e }}</sc-if></div><div class="trc tr sq"><sc-if value="{{ w.showSq }}">{{ w.s }}</sc-if></div><button class="known {{ w.knownCls }}" onClick="{{ w.toggle }}">{{ w.knownTxt }}</button></div></sc-for>
+<sc-if value="{{ wMore }}" hint-placeholder-val="{{ false }}"><div style="padding-top: 12px"><button class="btn ghost" onClick="{{ showMore }}">Show more words</button></div></sc-if>
+</section>
+</sc-if>
+
+<!-- FLASHCARDS -->
+<sc-if value="{{ is_cards }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Karteikarten</div><h1 style="font-size: 32px">Flashcards · {{ lvName }}</h1></div>
+<sc-if value="{{ cSetup }}" hint-placeholder-val="{{ true }}">
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<label class="kicker" for="clesson">Deck</label>
+<select id="clesson" value="{{ cLesson }}" onChange="{{ onCLesson }}"><sc-for list="{{ lessonOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select>
+<div class="pills"><sc-for list="{{ dirTabs }}" as="t" hint-placeholder-count="2"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div>
+<div class="pills"><button class="{{ unkCls }}" onClick="{{ toggleUnk }}">Only words I don't know yet</button></div>
+<p class="muted" style="margin: 0; font-size: 14px">Tap the card to turn it over. “Again” puts the card back a few places; “I know it” marks it as learned.</p>
+<div><button class="btn" onClick="{{ startDeck }}">Start flashcards</button></div>
+</section>
+</sc-if>
+<sc-if value="{{ cActive }}" hint-placeholder-val="{{ false }}">
+<div class="row"><span class="muted">{{ cProg }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ restart }}">Change deck</button></div>
+<div class="track"><i style="{{ cBar }}"></i></div>
+<button class="flash" onClick="{{ card.flip }}">
+<sc-if value="{{ card.front }}"><sc-if value="{{ card.deFront }}"><div class="big"><span class="art {{ card.artCls }}">{{ card.a }}</span> {{ card.d }}</div><span class="muted">{{ card.pl }}</span></sc-if><sc-if value="{{ card.trFront }}"><sc-if value="{{ card.showEn }}"><div class="big2">{{ card.e }}</div></sc-if><sc-if value="{{ card.showSq }}"><div class="big2 tr sq">{{ card.s }}</div></sc-if></sc-if><span class="chip">Tap to turn over</span></sc-if>
+<sc-if value="{{ card.flipped }}"><div class="big"><span class="art {{ card.artCls }}">{{ card.a }}</span> {{ card.d }}</div><span class="muted">{{ card.pl }}</span><sc-if value="{{ card.showEn }}"><div class="big2">{{ card.e }}</div></sc-if><sc-if value="{{ card.showSq }}"><div class="big2 tr sq">{{ card.s }}</div></sc-if><span class="muted" style="font-size: 12px">{{ card.lesson }}</span></sc-if>
+</button>
+<div class="row" style="justify-content: center"><button class="ico" style="width: 52px; height: 52px" onClick="{{ card.speak }}" aria-label="Listen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path></svg></button><button class="btn ghost" style="min-width: 140px" onClick="{{ card.again }}">Again</button><button class="btn" style="min-width: 140px; background: #4A7058" onClick="{{ card.got }}">I know it</button></div>
+</sc-if>
+<sc-if value="{{ cDone }}" hint-placeholder-val="{{ false }}"><section class="card" style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start"><h2 style="font-size: 26px">Super! Deck finished.</h2><p class="muted" style="margin: 0">{{ cSummary }}</p><button class="btn" onClick="{{ restart }}">New deck</button></section></sc-if>
+</sc-if>
+
+<!-- GRAMMAR LIST -->
+<sc-if value="{{ is_grammar }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Grammatik</div><h1 style="font-size: 32px">Grammar · {{ lvName }}</h1></div>
+<sc-for list="{{ gGroups }}" as="g" hint-placeholder-count="5"><section style="display: flex; flex-direction: column; gap: 8px"><div class="row" style="gap: 8px"><span class="dot" style="{{ g.dot }}"></span><span class="kicker">{{ g.title }}</span></div><div class="grid"><sc-for list="{{ g.topics }}" as="t" hint-placeholder-count="2"><button class="topic" onClick="{{ t.open }}"><strong style="font-size: 16px">{{ t.t }}</strong><span class="tr sq" style="font-size: 13px">{{ t.sq }}</span><span class="muted" style="font-size: 13px">{{ t.s }}</span></button></sc-for></div></section></sc-for>
+</sc-if>
+
+<!-- GRAMMAR TOPIC -->
+<sc-if value="{{ is_topic }}" hint-placeholder-val="{{ false }}">
+<div class="row"><button class="btn ghost" onClick="{{ back }}">← All grammar</button></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<span class="lnum">{{ G.lesson }}</span>
+<h1 style="font-size: 30px">{{ G.t }}</h1>
+<div class="tr sq">{{ G.sq }}</div>
+<p style="margin: 0; font-size: 18px; font-weight: 600">{{ G.s }}</p>
+<sc-for list="{{ G.body }}" as="b" hint-placeholder-count="2"><p style="margin: 0; line-height: 1.6">{{ b.p }}</p></sc-for>
+<sc-for list="{{ G.tables }}" as="t" hint-placeholder-count="1"><div class="tbl"><table><thead><tr><sc-for list="{{ t.h }}" as="h"><th>{{ h.c }}</th></sc-for></tr></thead><tbody><sc-for list="{{ t.r }}" as="r"><tr><sc-for list="{{ r.cells }}" as="c"><td>{{ c.c }}</td></sc-for></tr></sc-for></tbody></table></div></sc-for>
+<div class="kicker">Examples</div>
+<div><sc-for list="{{ G.ex }}" as="e" hint-placeholder-count="2"><div class="ex"><button class="ico" onClick="{{ e.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div style="display: flex; flex-direction: column"><strong>{{ e.de }}</strong><span class="tr">{{ e.en }}</span></div></div></sc-for></div>
+<sc-if value="{{ G.hasTip }}"><div class="tip"><strong>Tip · </strong>{{ G.tip }}</div></sc-if>
+<div><button class="btn" onClick="{{ practiceTopic }}">Practise this topic ({{ G.n }})</button></div>
+</section>
+</sc-if>
+
+<!-- PRACTICE -->
+<sc-if value="{{ is_practice }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Übungen</div><h1 style="font-size: 32px">Exercises · {{ lvName }}</h1></div>
+<section class="card row"><label class="kicker" for="plesson">Practise</label><select id="plesson" value="{{ pLesson }}" onChange="{{ onPLesson }}"><sc-for list="{{ lessonOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></section>
+<sc-if value="{{ hasBookTests }}" hint-placeholder-val="{{ true }}"><section style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: 22px">Tests from your book</h2><p class="muted" style="margin: 0; font-size: 14px">The “Test Lektion” pages from your book, with the answers checked against the book's answer key.</p><div class="grid"><sc-for list="{{ bookTests }}" as="b" hint-placeholder-count="7"><button class="lcard" style="{{ b.st }}; min-height: 110px" onClick="{{ b.go }}"><span class="lnum" style="{{ b.chip }}">BUCH</span><h3>{{ b.t }}</h3><span class="tr">{{ b.s }}</span></button></sc-for></div></section></sc-if>
+<section class="card" style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: 20px">Lesson tests</h2><p class="muted" style="margin: 0; font-size: 14px">11 mixed questions on the words and grammar of one lesson – new every time.</p><div class="pills"><sc-for list="{{ lessonTests }}" as="x" hint-placeholder-count="7"><button onClick="{{ x.go }}">{{ x.t }}</button></sc-for></div></section>
+<h2 style="font-size: 22px">Exercise types</h2>
+<div class="grid"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="11"><button class="lcard" style="{{ m.st }}; min-height: 120px" onClick="{{ m.start }}"><span class="mnum" style="{{ m.ic }}">{{ m.num }}</span><h3>{{ m.t }}</h3><span class="muted" style="font-size: 14px">{{ m.s }}</span></button></sc-for></div>
+</sc-if>
+
+<!-- EXAM START -->
+<sc-if value="{{ is_exam }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Prüfung</div><h1 style="font-size: 32px">Mock exam · {{ lvName }}</h1></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; line-height: 1.6">Practice exams in the style of the A1/A2 certificate exams (Goethe / telc): 30 questions in five parts. Modelltest 1–3 always have the same questions, so you can retake one and see how much you have improved. The random test is new every time. You get your result and the correct answers at the end. You pass with 60%.</p>
+<div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ examParts }}" as="p" hint-placeholder-count="5"><div class="row" style="gap: 12px"><span class="chip">{{ p.t }}</span><span class="muted" style="font-size: 14px">{{ p.s }}</span></div></sc-for></div>
+</section>
+<div class="grid"><sc-for list="{{ examCards }}" as="e" hint-placeholder-count="4"><button class="lcard" style="{{ e.st }}" onClick="{{ e.start }}"><span class="lnum" style="{{ e.chip }}">30 Fragen · 5 Teile</span><h3>{{ e.t }}</h3><span class="tr">{{ e.s }}</span><div class="meta"><strong>{{ e.best }}</strong></div></button></sc-for></div>
+<sc-if value="{{ hasHist }}" hint-placeholder-val="{{ false }}"><section class="card"><h2 style="font-size: 20px; margin-bottom: 10px">Your results</h2><div class="tbl"><table><thead><tr><th>Exam</th><th>Date</th><th>Score</th><th>%</th><th>Result</th></tr></thead><tbody><sc-for list="{{ examHist }}" as="e"><tr><td>{{ e.t }}</td><td>{{ e.d }}</td><td>{{ e.s }}</td><td>{{ e.pct }}</td><td class="{{ e.cls }}">{{ e.pass }}</td></tr></sc-for></tbody></table></div></section></sc-if>
+</sc-if>
+
+<!-- QUIZ -->
+<sc-if value="{{ is_quiz }}" hint-placeholder-val="{{ false }}">
+<div class="row"><button class="btn ghost" onClick="{{ qBack }}">← Back</button><h2 style="font-size: 22px">{{ qTitle }}</h2></div>
+<sc-if value="{{ qEmpty }}" hint-placeholder-val="{{ false }}"><section class="card"><p style="margin: 0">Nothing to practise here yet. For “My mistakes”, answer some exercises first – words you get wrong land here.</p></section></sc-if>
+<sc-if value="{{ qRun }}" hint-placeholder-val="{{ true }}">
+<div class="row"><span class="muted" style="font-size: 14px">{{ qPos }}</span><span class="chip" style="margin-left: auto">{{ Q.sec }}</span></div>
+<div class="track"><i style="{{ qBar }}"></i></div>
+<section class="card" style="display: flex; flex-direction: column; gap: 16px">
+<div class="kicker">{{ Q.ask }}</div>
+<sc-if value="{{ Q.listen }}"><div class="row"><button class="btn" onClick="{{ Q.play }}">▶ Play audio</button><sc-if value="{{ Q.canToggle }}"><button class="btn ghost" onClick="{{ Q.toggleText }}">Show / hide text</button></sc-if></div><sc-if value="{{ Q.showText }}"><div class="reading">{{ Q.listenText }}</div></sc-if></sc-if>
+<sc-if value="{{ Q.hasText }}"><div><strong>{{ Q.title }}</strong><div class="reading" style="margin-top: 8px">{{ Q.text }}</div></div></sc-if>
+<sc-if value="{{ Q.hasPrompt }}"><div class="row" style="gap: 12px"><sc-if value="{{ Q.canSay }}"><button class="ico" onClick="{{ Q.say }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button></sc-if><div class="prompt {{ Q.big }}" style="flex: 1">{{ Q.prompt }}</div></div></sc-if>
+<sc-if value="{{ Q.hasSub }}"><div class="tr">{{ Q.sub }}</div></sc-if>
+<sc-if value="{{ Q.isMC }}"><div class="opts"><sc-for list="{{ Q.opts }}" as="o" hint-placeholder-count="4"><button class="opt {{ o.cls }}" onClick="{{ o.pick }}">{{ o.o }}</button></sc-for></div></sc-if>
+<sc-if value="{{ Q.isType }}"><div style="display: flex; flex-direction: column; gap: 10px"><label class="kicker" for="qtype">Your answer</label><input id="qtype" class="input" style="font-size: 20px" autocomplete="off" autocapitalize="off" spellcheck="false" value="{{ Q.typed }}" onChange="{{ Q.onType }}" onKeyDown="{{ Q.onKey }}"><div class="row" style="gap: 6px"><sc-for list="{{ Q.chars }}" as="c" hint-placeholder-count="7"><button class="tok" onClick="{{ c.add }}">{{ c.c }}</button></sc-for></div></div></sc-if>
+<sc-if value="{{ Q.isOrder }}"><div style="display: flex; flex-direction: column; gap: 10px"><div class="built">{{ Q.built }}</div><div class="row" style="gap: 8px"><sc-for list="{{ Q.pool }}" as="t" hint-placeholder-count="5"><button class="tok {{ t.cls }}" onClick="{{ t.add }}">{{ t.t }}</button></sc-for><sc-if value="{{ Q.hasBuilt }}"><button class="btn ghost" onClick="{{ Q.undo }}">⌫ Undo</button></sc-if></div></div></sc-if>
+<sc-if value="{{ Q.checked }}"><sc-if value="{{ Q.ok }}"><div class="fb ok">Richtig! ✓</div></sc-if><sc-if value="{{ Q.bad }}"><div class="fb bad">Leider falsch. Correct answer: {{ Q.answer }}</div></sc-if><sc-if value="{{ Q.hasExplain }}"><div class="tip">{{ Q.explain }}</div></sc-if></sc-if>
+<div class="row"><sc-if value="{{ Q.showCheck }}"><button class="btn {{ Q.checkCls }}" onClick="{{ Q.check }}">{{ Q.checkLbl }}</button></sc-if><sc-if value="{{ Q.checked }}"><button class="btn" onClick="{{ Q.next }}">{{ Q.nextLbl }}</button></sc-if><sc-if value="{{ Q.canSkip }}"><button class="btn ghost" onClick="{{ Q.skip }}">I don't know</button></sc-if></div>
+</section>
+</sc-if>
+<sc-if value="{{ qDone }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="display: flex; flex-direction: column; gap: 14px">
+<div class="kicker">Ergebnis · Result</div>
+<div class="row" style="gap: 18px; align-items: baseline"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 56px; font-weight: 700">{{ R.pct }}</div><div style="font-size: 18px">{{ R.score }}</div></div>
+<div style="font-size: 20px; font-weight: 600">{{ R.msg }}</div>
+<sc-if value="{{ R.exam }}"><div class="fb {{ R.passCls }}">{{ R.passTxt }}</div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ R.secs }}" as="s" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 4px"><div class="row"><span style="font-size: 14px; font-weight: 600">{{ s.k }}</span><span class="muted" style="margin-left: auto; font-size: 14px">{{ s.v }}</span></div><div class="track"><i style="{{ s.bar }}"></i></div></div></sc-for></div>
+<div class="row"><button class="btn" onClick="{{ R.again }}">Try again</button><button class="btn ghost" onClick="{{ qBack }}">Done</button></div>
+</section>
+<sc-if value="{{ R.hasMist }}"><section class="card"><h2 style="font-size: 20px; margin-bottom: 10px">Check your mistakes</h2><div class="tbl"><table><thead><tr><th>Question</th><th>Your answer</th><th>Correct</th></tr></thead><tbody><sc-for list="{{ R.mist }}" as="m"><tr><td><span class="muted" style="font-size: 12px">{{ m.sec }}</span><br>{{ m.p }}</td><td class="bad">{{ m.g }}</td><td class="ok">{{ m.a }}</td></tr></sc-for></tbody></table></div></section></sc-if>
+</sc-if>
+</sc-if>
+
+<!-- PHRASES -->
+<sc-if value="{{ is_phrases }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Redemittel</div><h1 style="font-size: 32px">Useful phrases · {{ lvName }}</h1></div>
+<section class="card row"><label class="kicker" for="phl">Lesson</label><select id="phl" value="{{ pLesson }}" onChange="{{ onPLesson }}"><sc-for list="{{ lessonOpts }}" as="o" hint-placeholder-count="8"><option value="{{ o.v }}">{{ o.t }}</option></sc-for></select></section>
+<sc-for list="{{ phGroups }}" as="g" hint-placeholder-count="3"><section class="card"><div class="row" style="gap: 8px; margin-bottom: 6px"><span class="dot" style="{{ g.dot }}"></span><span class="kicker">{{ g.title }}</span></div><sc-for list="{{ g.items }}" as="p" hint-placeholder-count="5"><div class="ex"><button class="ico" onClick="{{ p.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 16px">{{ p.de }}</strong><sc-if value="{{ p.showEn }}"><span class="tr">{{ p.en }}</span></sc-if><sc-if value="{{ p.showSq }}"><span class="tr sq">{{ p.sq }}</span></sc-if></div></div></sc-for></section></sc-for>
+</sc-if>
+
+<!-- VERBS -->
+<sc-if value="{{ is_verbs }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Verben</div><h1 style="font-size: 32px">Important irregular verbs</h1></div>
+<section class="card row"><div class="pills"><sc-for list="{{ vTabs }}" as="t" hint-placeholder-count="3"><button class="{{ t.cls }}" onClick="{{ t.pick }}">{{ t.label }}</button></sc-for></div><button class="btn" style="margin-left: auto" onClick="{{ verbQuiz }}">Verb quiz</button></section>
+<section class="card"><div class="tbl"><table><thead><tr><th></th><th>Infinitiv</th><th>Präsens</th><th>Perfekt</th><th>Meaning</th><th>Level</th></tr></thead><tbody><sc-for list="{{ vRows }}" as="v" hint-placeholder-count="10"><tr><td><button class="ico" style="width: 34px; height: 34px" onClick="{{ v.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button></td><td><strong>{{ v.inf }}</strong></td><td>{{ v.er }}</td><td>{{ v.pf }}</td><td><sc-if value="{{ v.showEn }}"><span class="tr">{{ v.en }}</span><br></sc-if><sc-if value="{{ v.showSq }}"><span class="tr sq">{{ v.sq }}</span></sc-if></td><td><span class="chip">{{ v.lv }}</span></td></tr></sc-for></tbody></table></div></section>
+</sc-if>
+
+<!-- BASICS -->
+<sc-if value="{{ is_basics }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Grundlagen</div><h1 style="font-size: 32px">Basics</h1></div>
+<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start">
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Zahlen · Numbers</h2><sc-for list="{{ nums }}" as="n" hint-placeholder-count="10"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ n.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="width: 76px; font-weight: 700">{{ n.n }}</span><span style="flex: 1"><strong>{{ n.de }}</strong><br><sc-if value="{{ n.showEn }}"><span class="tr">{{ n.en }} </span></sc-if><sc-if value="{{ n.showSq }}"><span class="tr sq">{{ n.sq }}</span></sc-if></span></div></sc-for><p class="muted" style="font-size: 13px; margin: 10px 0 0">21–99: say the ones first – 25 = fünfundzwanzig (“five-and-twenty”).</p></section>
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Fragewörter · Question words</h2><sc-for list="{{ qw }}" as="q" hint-placeholder-count="10"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ q.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="flex: 1"><strong>{{ q.de }}</strong><br><sc-if value="{{ q.showEn }}"><span class="tr">{{ q.en }} </span></sc-if><sc-if value="{{ q.showSq }}"><span class="tr sq">{{ q.sq }}</span></sc-if></span></div></sc-for></section>
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Begrüßung · Greetings</h2><sc-for list="{{ greet }}" as="w" hint-placeholder-count="8"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ w.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="flex: 1"><strong>{{ w.d }}</strong><br><sc-if value="{{ w.showEn }}"><span class="tr">{{ w.e }} </span></sc-if><sc-if value="{{ w.showSq }}"><span class="tr sq">{{ w.s }}</span></sc-if></span></div></sc-for></section>
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Wochentage · Days</h2><sc-for list="{{ days }}" as="w" hint-placeholder-count="7"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ w.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="flex: 1"><strong><span class="art {{ w.artCls }}">{{ w.a }}</span>{{ w.d }}</strong><br><sc-if value="{{ w.showEn }}"><span class="tr">{{ w.e }} </span></sc-if><sc-if value="{{ w.showSq }}"><span class="tr sq">{{ w.s }}</span></sc-if></span></div></sc-for></section>
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Monate · Months</h2><sc-for list="{{ months }}" as="w" hint-placeholder-count="12"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ w.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="flex: 1"><strong><span class="art {{ w.artCls }}">{{ w.a }}</span>{{ w.d }}</strong><br><sc-if value="{{ w.showEn }}"><span class="tr">{{ w.e }} </span></sc-if><sc-if value="{{ w.showSq }}"><span class="tr sq">{{ w.s }}</span></sc-if></span></div></sc-for></section>
+<section class="card"><h2 style="font-size: 20px; margin-bottom: 8px">Farben · Colours</h2><sc-for list="{{ colors }}" as="w" hint-placeholder-count="8"><div class="ex"><button class="ico" style="width: 34px; height: 34px" onClick="{{ w.speak }}" aria-label="Listen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><span style="flex: 1"><strong>{{ w.d }}</strong><br><sc-if value="{{ w.showEn }}"><span class="tr">{{ w.e }} </span></sc-if><sc-if value="{{ w.showSq }}"><span class="tr sq">{{ w.s }}</span></sc-if></span></div></sc-for></section>
+</div>
+</sc-if>
+
+<!-- REVIEW -->
+<sc-if value="{{ is_review }}" hint-placeholder-val="{{ false }}">
+<div><div class="kicker">Fehler</div><h1 style="font-size: 32px">My mistakes · {{ lvName }}</h1></div>
+<section class="card row"><span class="muted">{{ rCount }} you got wrong in exercises · {{ answered }} answers so far</span><div class="row" style="margin-left: auto"><button class="btn" onClick="{{ rQuiz }}">Practise them</button><button class="btn ghost" onClick="{{ rCards }}">As flashcards</button></div></section>
+<sc-if value="{{ rEmpty }}" hint-placeholder-val="{{ false }}"><section class="card"><p style="margin: 0">No mistakes yet. Do some exercises – any word you answer wrongly shows up here until you get it right.</p></section></sc-if>
+<section class="card wlist"><sc-for list="{{ rRows }}" as="w" hint-placeholder-count="5"><div class="wrow"><button class="ico" onClick="{{ w.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div class="wd"><span class="art {{ w.artCls }}">{{ w.a }}</span><strong>{{ w.d }}</strong><span class="pl">{{ w.lesson }}</span></div><div class="trc tr"><sc-if value="{{ w.showEn }}">{{ w.e }}</sc-if></div><div class="trc tr sq"><sc-if value="{{ w.showSq }}">{{ w.s }}</sc-if></div><span class="chip bad">{{ w.wrongN }}</span></div></sc-for></section>
+<section class="card row"><span class="muted" style="font-size: 14px">{{ savedWhere }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ reset }}">{{ resetLbl }}</button></section>
+</sc-if>
+
+</main>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":1500}}'>
+class Component extends DCLogic {
+state = {
+  data: null, err: null, level: 'A1', lang: 'both', view: 'home',
+  lessonId: null, lessonTab: 'words', topicId: null,
+  search: '', wLesson: 'all', wKind: 'all', wUnknown: false, wLimit: 120,
+  pLesson: 'all', pMode: 'translate', vLevel: 'all',
+  cards: null, cLesson: 'all', cDir: 'de', cUnknown: false,
+  quiz: null, showText: false, resetArm: false,
+  prog: { known: {}, wrong: {}, exams: {}, days: {}, answered: 0 },
+  user: null, authEmail: '', authMsg: '', syncMsg: ''
+};
+
+// ---------- Supabase sync ----------
+initSync() {
+  const cfg = window.MEIN_DEUTSCH_CONFIG; const lib = window.supabase;
+  if (!cfg || !lib || !lib.createClient) return;
+  this.sb = lib.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  this.sb.auth.onAuthStateChange((ev, session) => {
+    const user = session ? session.user : null;
+    const was = this.state.user ? this.state.user.id : null;
+    this.setState({ user });
+    if (user && user.id !== was) setTimeout(() => this.pull(), 0);
+  });
+}
+
+mergeProg(a, b) {
+  const known = Object.assign({}, a.known, b.known);
+  const wrong = Object.assign({}, a.wrong); Object.keys(b.wrong || {}).forEach(k => { wrong[k] = Math.max(wrong[k] || 0, b.wrong[k]); });
+  const exams = {}; [a.exams || {}, b.exams || {}].forEach(src => Object.keys(src).forEach(lv => { const seen = {}; exams[lv] = (exams[lv] || []).concat(src[lv] || []).filter(e => { const k = JSON.stringify(e); if (seen[k]) return false; seen[k] = 1; return true; }); }));
+  return { known, wrong, exams, days: Object.assign({}, a.days, b.days), answered: Math.max(a.answered || 0, b.answered || 0) };
+}
+
+async pull() {
+  const user = this.state.user; if (!this.sb || !user) return;
+  this.setState({ syncMsg: 'syncing…' });
+  const { data, error } = await this.sb.from('progress').select('data').eq('user_id', user.id).maybeSingle();
+  if (error) { this.setState({ syncMsg: 'sync failed: ' + error.message }); return; }
+  const empty = { known: {}, wrong: {}, exams: {}, days: {}, answered: 0 };
+  const remote = (data && data.data) || {};
+  const prog = this.mergeProg(Object.assign({}, empty, this.state.prog), Object.assign({}, empty, remote.prog || {}));
+  const patch = { prog };
+  if (remote.level) patch.level = remote.level;
+  if (remote.lang) patch.lang = remote.lang;
+  this.save(patch, true);
+  this.push();
+}
+
+async push() {
+  clearTimeout(this._pushT); this._pushT = null;
+  const user = this.state.user; if (!this.sb || !user) return;
+  const S = this.state;
+  const { error } = await this.sb.from('progress').upsert({ user_id: user.id, data: { prog: S.prog, level: S.level, lang: S.lang }, updated_at: new Date().toISOString() });
+  this.setState({ syncMsg: error ? 'sync failed: ' + error.message : 'saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+}
+
+async sendLink() {
+  const email = (this.state.authEmail || '').trim();
+  if (!this.sb) { this.setState({ authMsg: 'Sync is not available right now.' }); return; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ authMsg: 'Please enter a valid e-mail address.' }); return; }
+  this.setState({ authMsg: 'Sending…' });
+  const { error } = await this.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
+  this.setState({ authMsg: error ? 'Could not send the link: ' + error.message : 'Check your inbox and open the link in this browser.' });
+}
+
+async signOut() { if (this.sb) await this.sb.auth.signOut(); this.setState({ user: null, syncMsg: '', authMsg: '' }); }
+
+componentDidMount() {
+  this.initSync();
+  try { const raw = window.localStorage.getItem('deutsch-lernen-v1'); if (raw) { const p = JSON.parse(raw); this.setState({ prog: Object.assign({ known: {}, wrong: {}, exams: {}, days: {}, answered: 0 }, p.prog || {}), level: p.level || 'A1', lang: p.lang || 'both' }); } } catch (e) {}
+  fetch('./assets/9af46b886407eadfe404eb5ac905bf93.json').then(r => r.json()).then(d => this.setState({ data: d })).catch(e => this.setState({ err: String(e) }));
+}
+
+save(patch, noPush) {
+  const next = Object.assign({}, this.state, patch);
+  try { window.localStorage.setItem('deutsch-lernen-v1', JSON.stringify({ prog: next.prog, level: next.level, lang: next.lang })); } catch (e) {}
+  this.setState(patch);
+  if (!noPush && this.sb && this.state.user && ('prog' in patch || 'level' in patch || 'lang' in patch)) { clearTimeout(this._pushT); this._pushT = setTimeout(() => this.push(), 1200); }
+}
+
+today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+markDay(prog) { const days = Object.assign({}, prog.days); days[this.today()] = 1; return Object.assign({}, prog, { days }); }
+
+streak(days) {
+  let n = 0; const d = new Date();
+  for (let i = 0; i < 400; i++) {
+    const k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    if (days[k]) n++; else if (i > 0) break;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+speak(text) {
+  try {
+    const s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/\|/g, ' '));
+    u.lang = 'de-DE'; u.rate = 0.9;
+    const v = (s.getVoices() || []).find(x => /^de/i.test(x.lang)); if (v) u.voice = v;
+    s.speak(u);
+  } catch (e) {}
+}
+
+rnd() { if (this._seed == null) return Math.random(); let t = (this._seed += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(this.rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+sample(a, n) { return this.shuffle(a).slice(0, n); }
+label(w) { return (w.a ? w.a + ' ' : '') + w.d; }
+tr(w) { const l = this.state.lang; return l === 'en' ? w.e : l === 'sq' ? w.s : w.e + '  ·  ' + w.s; }
+norm(s) { return String(s || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?¿]/g, '').replace(/\s+/g, ' ').trim(); }
+lessonsOf(lv) { return this.state.data.lessons.filter(l => l.lv === lv); }
+wordsOf(lv, lessonId) { return this.state.data.words.filter(w => (lessonId && lessonId !== 'all') ? w.l === lessonId : w.l.indexOf(lv + '-') === 0); }
+grammarOf(lv, lessonId) { return this.state.data.grammar.filter(g => (lessonId && lessonId !== 'all') ? g.lesson === lessonId : g.lesson.indexOf(lv + '-') === 0); }
+lessonName(id) { const l = this.state.data.lessons.find(x => x.id === id); return l ? 'Lektion ' + l.n + ' · ' + l.de : ''; }
+
+// ---------- question builders ----------
+distract(correct, pool, n, key) { const seen = {}; seen[correct] = 1; const out = []; for (const w of this.shuffle(pool)) { const v = key(w); if (!seen[v]) { seen[v] = 1; out.push(v); } if (out.length >= n) break; } return out; }
+qTranslate(w, pool, sec) { const ans = this.tr(w); const opts = this.shuffle([ans].concat(this.distract(ans, pool.filter(x => x.k === w.k), 3, x => this.tr(x)))); return { t: 'mc', sec, ask: 'What does this mean?', prompt: this.label(w), say: this.label(w), opts, ans, wid: w.id }; }
+qReverse(w, pool, sec) { const ans = this.label(w); const opts = this.shuffle([ans].concat(this.distract(ans, pool.filter(x => x.k === w.k), 3, x => this.label(x)))); return { t: 'mc', sec, ask: 'Which German word is it?', prompt: this.tr(w), opts, ans, wid: w.id }; }
+qArticle(w, sec) { return { t: 'mc', sec, ask: 'der, die or das?', prompt: w.d, sub: this.tr(w), opts: ['der', 'die', 'das'], ans: w.a, wid: w.id, art: true }; }
+qType(w, sec) { return { t: 'type', sec, ask: w.a ? 'Write the German word with its article' : 'Write the German word', prompt: this.tr(w), ans: this.label(w), wid: w.id }; }
+qGrammar(g, item, sec) { return { t: 'mc', sec, ask: g.t, prompt: item[0], opts: this.shuffle([item[1]].concat(item[2])), ans: item[1], gid: g.id, explain: g.s }; }
+qOrder(o, sec) { const toks = o[0].split('|'); let sh = this.shuffle(toks); if (sh.join(' ') === toks.join(' ')) sh = toks.slice().reverse(); return { t: 'order', sec, ask: 'Put the words in the right order', prompt: '', toks: sh, ans: o[1] }; }
+qReading(r, item, sec) { return { t: 'mc', sec, ask: 'Richtig oder falsch?', title: r.title, text: r.text, prompt: item[0], opts: ['Richtig', 'Falsch'], ans: item[1] ? 'Richtig' : 'Falsch' }; }
+qListen(l, sec) { return { t: 'mc', sec, ask: 'Listen and choose the answer', listen: l[0], prompt: l[1], opts: this.shuffle([l[2]].concat(l[3])), ans: l[2] }; }
+qVerb(v, pool, sec) { const ans = v[2]; const opts = this.shuffle([ans].concat(this.distract(ans, pool, 3, x => x[2]))); return { t: 'mc', sec, ask: 'Perfekt of …', prompt: v[0] + '  (' + v[3] + ')', say: v[0], opts, ans }; }
+
+qPlural(w, sec) { const ans = 'die ' + w.p; const base = w.d; const uml = b => { const i = b.lastIndexOf('au'); if (i >= 0 && i >= b.length - 4) return b.slice(0, i) + 'äu' + b.slice(i + 2); const m = b.match(/[aou](?=[^aeiouäöü]*$)/); if (!m) return b; const k = b.lastIndexOf(m[0]); return b.slice(0, k) + { a: 'ä', o: 'ö', u: 'ü' }[m[0]] + b.slice(k + 1); };
+  let raw; if (/[aiouy]$/.test(base)) raw = [base + 'n', base + 'e', base, base + 'en']; else if (/e$/.test(base)) raw = [base + 'n', base + 's', base, base + 'r']; else if (/(er|el|en|chen|lein)$/.test(base)) raw = [base, base + 'n', base + 's', uml(base)]; else raw = [base + 'e', base + 'en', base + 'er', base + 's', uml(base) + 'e', uml(base) + 'er'];
+  const cands = raw.map(x => 'die ' + x).filter(x => x !== ans); const opts = this.shuffle([ans].concat(this.shuffle(Array.from(new Set(cands))).slice(0, 3))); return { t: 'mc', sec, ask: 'What is the plural?', prompt: this.label(w), say: this.label(w), opts, ans, wid: w.id }; }
+qPhrase(p, pool, sec) { const ans = p.de; const opts = this.shuffle([ans].concat(this.distract(ans, pool, 3, x => x.de))); const l = this.state.lang; return { t: 'mc', sec, ask: 'How do you say it in German?', prompt: l === 'sq' ? p.sq : p.en, sub: l === 'both' ? p.sq : '', opts, ans }; }
+qHear(w, pool, sec) { const ans = this.tr(w); const opts = this.shuffle([ans].concat(this.distract(ans, pool.filter(x => x.k === w.k), 3, x => this.tr(x)))); return { t: 'mc', sec, ask: 'Listen: what does the word mean?', listen: this.label(w), prompt: '', opts, ans, wid: w.id }; }
+qBook(it, sec) { if (it[0] === 'O') return this.qOrder([it[1], it[2]], sec); return { t: 'mc', sec, ask: 'Aus dem Buch · From your book', prompt: it[0], opts: this.shuffle([it[1]].concat(it[2])), ans: it[1] }; }
+bookTest(lessonId) { const items = (this.state.data.booktests || {})[lessonId] || []; return items.map(it => this.qBook(it, 'Buch-Test')); }
+wordQuestions(words, pool, n, sec) {
+  const out = [];
+  this.sample(words, n).forEach((w, i) => {
+    const r = i % 4;
+    if (r === 1 && w.k === 'n' && w.a !== 'der/die') out.push(this.qArticle(w, sec));
+    else if (r === 2) out.push(this.qReverse(w, pool, sec));
+    else out.push(this.qTranslate(w, pool, sec));
+  });
+  return out;
+}
+
+buildPractice(mode, lessonId) {
+  const lv = this.state.level; const d = this.state.data;
+  const pool = this.wordsOf(lv); const words = this.wordsOf(lv, lessonId);
+  let qs = [], title = '';
+  if (mode === 'translate') { title = 'Translate'; qs = this.sample(words, 10).map(w => this.qTranslate(w, pool, 'Vocabulary')); }
+  if (mode === 'reverse') { title = 'German word'; qs = this.sample(words, 10).map(w => this.qReverse(w, pool, 'Vocabulary')); }
+  if (mode === 'articles') { title = 'der · die · das'; qs = this.sample(words.filter(w => w.k === 'n' && w.a !== 'der/die'), 12).map(w => this.qArticle(w, 'Articles')); }
+  if (mode === 'spelling') { title = 'Spelling'; qs = this.sample(words.filter(w => w.d.length < 28), 8).map(w => this.qType(w, 'Spelling')); }
+  if (mode === 'grammar') { title = 'Grammar'; const items = []; this.grammarOf(lv, lessonId).forEach(g => g.q.forEach(it => items.push([g, it]))); qs = this.sample(items, 10).map(x => this.qGrammar(x[0], x[1], 'Grammar')); }
+  if (mode === 'order') { title = 'Word order'; qs = this.sample(d.order[lv], 6).map(o => this.qOrder(o, 'Sentences')); }
+  if (mode === 'verbs') { title = 'Verb forms'; const vs = d.verbs.filter(v => lv === 'A2' || v[5] === 'A1'); qs = this.sample(vs, 10).map(v => this.qVerb(v, vs, 'Verbs')); }
+  if (mode === 'plurals') { title = 'Plurals'; qs = this.sample(words.filter(w => w.k === 'n' && w.p && w.p !== '–' && w.p !== w.d && w.a !== 'der/die'), 10).map(w => this.qPlural(w, 'Plural')); }
+  if (mode === 'phrases') { title = 'Phrases'; const ph = d.phrases.filter(p => (lessonId && lessonId !== 'all') ? p.l === lessonId : p.l.indexOf(lv + '-') === 0); const php = d.phrases.filter(p => p.l.indexOf(lv + '-') === 0); qs = this.sample(ph, 8).map(p => this.qPhrase(p, php, 'Phrases')); }
+  if (mode === 'listen') { title = 'Listening'; qs = this.sample(words, 10).map(w => this.qHear(w, pool, 'Hören')); }
+  if (mode === 'mistakes') { title = 'My mistakes'; const wr = this.state.prog.wrong; const ws = d.words.filter(w => wr[w.id] > 0 && w.l.indexOf(lv + '-') === 0); qs = this.wordQuestions(ws, pool, Math.min(12, ws.length), 'Review'); }
+  return { qs, title };
+}
+
+startQuiz(qs, title, kind, back, examId) {
+  if (!qs.length) { this.setState({ quiz: { empty: true, title, back } , view: 'quiz' }); return; }
+  this.setState({ view: 'quiz', showText: false, quiz: { title, kind, back, examId: examId || 'random', qs, i: 0, res: [], picked: null, checked: false, typed: '', ord: [], done: false } });
+}
+
+buildExam(n) {
+  const lv = this.state.level; const d = this.state.data; const pool = this.wordsOf(lv);
+  let qs = [];
+  this._seed = n ? (lv === 'A1' ? 1000 : 2000) + n * 77 : null;
+  const L = n ? d.listening[lv].slice((n - 1) * 3, n * 3) : this.sample(d.listening[lv], 3);
+  const Rd = n ? d.reading[lv].slice((n - 1) * 2, n * 2) : this.sample(d.reading[lv], 2);
+  L.forEach(l => qs.push(this.qListen(l, 'Teil 1 · Hören')));
+  Rd.forEach(r => r.q.forEach(it => qs.push(this.qReading(r, it, 'Teil 2 · Lesen'))));
+  qs = qs.concat(this.wordQuestions(pool, pool, 8, 'Teil 3 · Wortschatz'));
+  const items = []; this.grammarOf(lv).forEach(g => g.q.forEach(it => items.push([g, it])));
+  this.sample(items, 8).forEach(x => qs.push(this.qGrammar(x[0], x[1], 'Teil 4 · Grammatik')));
+  this.sample(d.order[lv], 3).forEach(o => qs.push(this.qOrder(o, 'Teil 5 · Schreiben')));
+  this._seed = null;
+  return qs;
+}
+
+buildLessonTest(lessonId) {
+  const lv = this.state.level; const pool = this.wordsOf(lv); const words = this.wordsOf(lv, lessonId);
+  let qs = this.wordQuestions(words, pool, 6, 'Vocabulary');
+  this.sample(words, 1).forEach(w => qs.push(this.qType(w, 'Spelling')));
+  const items = []; this.grammarOf(lv, lessonId).forEach(g => g.q.forEach(it => items.push([g, it])));
+  this.sample(items, 4).forEach(x => qs.push(this.qGrammar(x[0], x[1], 'Grammar')));
+  return qs;
+}
+
+// ---------- quiz flow ----------
+curQ() { const q = this.state.quiz; return q && q.qs ? q.qs[q.i] : null; }
+isExam() { return this.state.quiz && this.state.quiz.kind === 'exam'; }
+given() { const qz = this.state.quiz, q = this.curQ(); if (q.t === 'mc') return qz.picked; if (q.t === 'type') return qz.typed; return qz.ord.map(i => q.toks[i]).join(' '); }
+isRight(q, g) {
+  if (g == null) return false;
+  if (q.t === 'mc') return g === q.ans;
+  if (q.t === 'type') return this.norm(q.ans) === this.norm(g);
+  return this.norm(g) === this.norm(q.ans);
+}
+check() {
+  const qz = this.state.quiz; const q = this.curQ(); const g = this.given(); if (g == null || g === '') return;
+  const ok = this.isRight(q, g);
+  const res = qz.res.slice(); res[qz.i] = { ok, g };
+  let prog = Object.assign({}, this.state.prog, { answered: (this.state.prog.answered || 0) + 1 });
+  if (q.wid) { const wrong = Object.assign({}, prog.wrong); if (ok) { if (wrong[q.wid]) wrong[q.wid] = wrong[q.wid] - 1; if (wrong[q.wid] <= 0) delete wrong[q.wid]; } else wrong[q.wid] = (wrong[q.wid] || 0) + 1; prog.wrong = wrong; }
+  prog = this.markDay(prog);
+  if (this.isExam()) { this.save({ prog, quiz: Object.assign({}, qz, { res }) }); this.next(res, prog); }
+  else this.save({ prog, quiz: Object.assign({}, qz, { res, checked: true }) });
+}
+next(resOverride, progOverride) {
+  const qz = this.state.quiz; const res = resOverride || qz.res;
+  if (qz.i + 1 >= qz.qs.length) {
+    const score = res.filter(r => r && r.ok).length;
+    const patch = { quiz: Object.assign({}, qz, { res, done: true }) };
+    if (qz.kind === 'exam') { const prog = Object.assign({}, progOverride || this.state.prog); const ex = Object.assign({}, prog.exams); const lv = this.state.level; ex[lv] = (ex[lv] || []).concat([{ s: score, n: qz.qs.length, d: this.today(), id: qz.examId, t: qz.title }]).slice(-30); prog.exams = ex; patch.prog = prog; }
+    this.save(patch);
+  } else {
+    this.setState({ showText: false, quiz: Object.assign({}, qz, { res, i: qz.i + 1, picked: null, checked: false, typed: '', ord: [] }) });
+  }
+}
+
+// ---------- flashcards ----------
+startCards(lessonId, words) {
+  const lv = this.state.level;
+  let ws = words || this.wordsOf(lv, lessonId);
+  if (!words && this.state.cUnknown) ws = ws.filter(w => !this.state.prog.known[w.id]);
+  this.setState({ view: 'cards', cLesson: lessonId || 'all', cards: { deck: this.shuffle(ws.map(w => w.id)), flipped: false, got: 0, total: ws.length, again: 0 } });
+}
+cardAction(got) {
+  const c = this.state.cards; const id = c.deck[0]; let deck = c.deck.slice(1);
+  let prog = this.state.prog;
+  if (got) { const known = Object.assign({}, prog.known); known[id] = 1; prog = this.markDay(Object.assign({}, prog, { known })); }
+  else { deck.splice(Math.min(3, deck.length), 0, id); }
+  this.save({ prog, cards: Object.assign({}, c, { deck, flipped: false, got: c.got + (got ? 1 : 0), again: c.again + (got ? 0 : 1) }) });
+}
+
+go(view, extra) { this.setState(Object.assign({ view, resetArm: false }, extra || {})); try { window.scrollTo(0, 0); } catch (e) {} }
+
+renderVals() {
+  const S = this.state; const d = S.data;
+  const base = { loading: !d && !S.err, failed: !!S.err, ready: !!d, err: S.err || '' };
+  if (!d) return Object.assign(base, { levelTabs: [], langTabs: [], nav: [] });
+  const lv = S.level; const lang = S.lang; const showEn = lang !== 'sq'; const showSq = lang !== 'en';
+  const prog = S.prog; const accent = lv === 'A1' ? '#46705A' : '#7A4D6E';
+  const PAL = [['#F6E6DD', '#A5523A'], ['#F5ECD7', '#8A6418'], ['#E6EEE6', '#4A7058'], ['#E1ECEC', '#3F6E70'], ['#E3E8F1', '#4A5F8C'], ['#ECE6F0', '#6C5487'], ['#F4E4E6', '#9A4C5C']];
+  const col = i => PAL[((i % 7) + 7) % 7];
+  const artCls = a => a === 'der' ? 'm' : a === 'die' ? 'f' : a === 'das' ? 'n' : a ? 'mf' : '';
+  const lvWords = this.wordsOf(lv); const lvLessons = this.lessonsOf(lv);
+  const knownN = lvWords.filter(w => prog.known[w.id]).length;
+  const exams = (prog.exams || {})[lv] || [];
+  const best = exams.reduce((m, e) => Math.max(m, Math.round(100 * e.s / e.n)), 0);
+  const mistakesN = lvWords.filter(w => prog.wrong[w.id] > 0).length;
+
+  const levelTabs = ['A1', 'A2'].map(k => ({ label: k, sub: k === 'A1' ? 'Anfänger' : 'Grundstufe', cls: k === lv ? 'on' : '', pick: () => this.save({ level: k, view: S.view === 'lesson' || S.view === 'topic' || S.view === 'quiz' || S.view === 'cards' ? 'home' : S.view, wLesson: 'all', pLesson: 'all', cLesson: 'all', quiz: null, cards: null }) }));
+  const langTabs = [['both', 'EN + SQ'], ['en', 'English'], ['sq', 'Shqip']].map(x => ({ label: x[1], cls: x[0] === lang ? 'on' : '', pick: () => this.save({ lang: x[0] }) }));
+  const navDefs = [['home', 'Home', 'Fillimi'], ['lessons', 'Lessons', 'Lektionen'], ['words', 'Vocabulary', 'Wörter'], ['cards', 'Flashcards', 'Karteikarten'], ['grammar', 'Grammar', 'Grammatik'], ['practice', 'Exercises', 'Übungen'], ['exam', 'Mock exam', 'Prüfung'], ['phrases', 'Phrases', 'Redemittel'], ['verbs', 'Verbs', 'Verben'], ['basics', 'Basics', 'Grundlagen'], ['review', 'My mistakes', 'Fehler']];
+  const active = { lesson: 'lessons', topic: 'grammar', quiz: S.quiz && S.quiz.kind === 'exam' ? 'exam' : 'practice' }[S.view] || S.view;
+  const nav = navDefs.map((n, ni) => ({ dot: 'background:' + col(ni)[1], label: n[1], de: n[2], cls: active === n[0] ? 'on' : '', go: () => this.go(n[0], n[0] === 'cards' ? { cards: null } : n[0] === 'exam' ? {} : {}) , badge: n[0] === 'review' && mistakesN ? String(mistakesN) : '', hasBadge: n[0] === 'review' && mistakesN > 0 }));
+
+  const lessonCard = l => {
+    const ws = d.words.filter(w => w.l === l.id); const k = ws.filter(w => prog.known[w.id]).length; const pct = ws.length ? Math.round(100 * k / ws.length) : 0;
+    const c = col(l.n - 1); return { tintStyle: 'background:' + c[0], chipStyle: 'background:' + c[1], num: String(l.n), de: l.de, en: l.en, sq: l.sq, showEn, showSq, book: l.book, count: ws.length + ' words', grammarN: this.grammarOf(lv, l.id).length + ' grammar', pct: pct + '%', bar: 'width:' + pct + '%;background:' + c[1], open: () => this.go('lesson', { lessonId: l.id, lessonTab: 'words' }) };
+  };
+  const wordRow = w => ({ a: w.a, d: w.d, pl: w.p ? (w.p === '–' ? '' : 'Pl. ' + w.p) : (w.nt || ''), hasPl: !!(w.p || w.nt), artCls: artCls(w.a), e: w.e, s: w.s, showEn, showSq, speak: () => this.speak(this.label(w)), known: !!prog.known[w.id], knownCls: prog.known[w.id] ? 'yes' : '', knownTxt: prog.known[w.id] ? 'Known' : 'Learn', toggle: () => { const known = Object.assign({}, this.state.prog.known); if (known[w.id]) delete known[w.id]; else known[w.id] = 1; this.save({ prog: this.markDay(Object.assign({}, this.state.prog, { known })) }); }, lesson: this.lessonName(w.l), wrongN: prog.wrong[w.id] ? '× ' + prog.wrong[w.id] : '' });
+  const phraseRow = p => ({ de: p.de, en: p.en, sq: p.sq, showEn, showSq, speak: () => this.speak(p.de) });
+  const lessonOpts = [{ v: 'all', t: 'All lessons (' + lv + ')' }].concat(lvLessons.map(l => ({ v: l.id, t: 'L' + l.n + ' · ' + l.de })));
+
+  const signedIn = !!S.user;
+  const V = Object.assign(base, { syncOn: !!this.sb, signedIn, signedOut: !signedIn, userEmail: S.user ? S.user.email : '', syncMsg: S.syncMsg || 'up to date', authEmail: S.authEmail, onAuthEmail: e => this.setState({ authEmail: e.target.value }), onAuthKey: e => { if (e.key === 'Enter') this.sendLink(); }, sendLink: () => this.sendLink(), signOut: () => this.signOut(), authMsg: S.authMsg, hasAuthMsg: !!S.authMsg, savedWhere: signedIn ? 'Your progress is saved in this browser and synced to your account.' : 'Your progress is saved in this browser. Sign in on the Home page to sync it.', lvCls: lv === 'A1' ? 'lv-a1' : 'lv-a2', accent, levelTabs, langTabs, nav, lvName: lv === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary', showEn, showSq });
+  ['home', 'lessons', 'lesson', 'words', 'cards', 'grammar', 'topic', 'practice', 'quiz', 'exam', 'phrases', 'verbs', 'basics', 'review'].forEach(k => V['is_' + k] = S.view === k);
+
+  // HOME
+  if (S.view === 'home') {
+    const idx = Math.floor(Date.now() / 86400000) % lvWords.length; const w = lvWords[idx];
+    V.stats = [
+      { v: knownN + ' / ' + lvWords.length, l: 'words known', bar: 'width:' + Math.round(100 * knownN / lvWords.length) + '%;background:' + col(3)[1], st: 'background:' + col(3)[0], vs: 'color:' + col(3)[1] },
+      { v: String(this.streak(prog.days || {})), l: 'day streak', bar: 'width:0', st: 'background:' + col(1)[0], vs: 'color:' + col(1)[1] },
+      { v: best ? best + '%' : '—', l: 'best mock exam', bar: 'width:' + best + '%;background:' + col(5)[1], st: 'background:' + col(5)[0], vs: 'color:' + col(5)[1] },
+      { v: String(mistakesN), l: 'words to review', bar: 'width:0', st: 'background:' + col(0)[0], vs: 'color:' + col(0)[1] }
+    ];
+    V.wotd = wordRow(w); V.wotdLesson = this.lessonName(w.l);
+    V.books = d.levels[lv].books.join('  ·  ');
+    V.lessonCards = lvLessons.map(lessonCard);
+    V.quick = [
+      { st: 'background:' + col(4)[1], t: 'Flashcards', s: 'Learn new words', go: () => this.startCards('all') },
+      { st: 'background:' + col(2)[1], t: 'Quick practice', s: '10 mixed questions', go: () => { const qs = this.wordQuestions(lvWords, lvWords, 10, 'Vocabulary'); this.startQuiz(qs, 'Quick practice', 'practice', 'home'); } },
+      { st: 'background:' + col(5)[1], t: 'Mock exam', s: '30 questions, 5 parts', go: () => this.go('exam') },
+      { st: 'background:' + col(0)[1], t: 'Review mistakes', s: mistakesN + ' words', go: () => { const b = this.buildPractice('mistakes'); this.startQuiz(b.qs, b.title, 'practice', 'home'); } }
+    ];
+  }
+  if (S.view === 'lessons') V.lessonCards = lvLessons.map(lessonCard);
+  if (S.view === 'lesson') {
+    const l = d.lessons.find(x => x.id === S.lessonId) || lvLessons[0];
+    V.L = lessonCard(l); V.L.goals = l.goals.map(g => ({ g }));
+    V.ltabs = [['words', 'Words'], ['grammar', 'Grammar'], ['phrases', 'Phrases']].map(t => ({ label: t[1], cls: S.lessonTab === t[0] ? 'on' : '', pick: () => this.setState({ lessonTab: t[0] }) }));
+    V.lt_words = S.lessonTab === 'words'; V.lt_grammar = S.lessonTab === 'grammar'; V.lt_phrases = S.lessonTab === 'phrases';
+    V.lWords = d.words.filter(w => w.l === l.id).map(wordRow);
+    V.lGrammar = this.grammarOf(lv, l.id).map(g => ({ t: g.t, s: g.s, open: () => this.go('topic', { topicId: g.id }) }));
+    V.lPhrases = d.phrases.filter(p => p.l === l.id).map(phraseRow);
+    V.lActions = [
+      { t: 'Flashcards', go: () => this.startCards(l.id) },
+      { t: 'Lesson test', go: () => this.startQuiz(this.buildLessonTest(l.id), 'Test · Lektion ' + l.n, 'practice', 'lesson') },
+      ...((d.booktests || {})[l.id] ? [{ t: 'Book test', go: () => this.startQuiz(this.bookTest(l.id), 'Buch-Test · Lektion ' + l.n, 'practice', 'lesson') }] : []),
+      { t: 'Phrases quiz', go: () => { const b = this.buildPractice('phrases', l.id); this.startQuiz(b.qs, b.title + ' · L' + l.n, 'practice', 'lesson'); } },
+      { t: 'Article quiz', go: () => { const b = this.buildPractice('articles', l.id); this.startQuiz(b.qs, b.title + ' · L' + l.n, 'practice', 'lesson'); } },
+      { t: 'Spelling', go: () => { const b = this.buildPractice('spelling', l.id); this.startQuiz(b.qs, b.title + ' · L' + l.n, 'practice', 'lesson'); } }
+    ];
+    const i = lvLessons.findIndex(x => x.id === l.id);
+    V.hasPrev = i > 0; V.hasNext = i < lvLessons.length - 1;
+    V.prevL = () => this.go('lesson', { lessonId: lvLessons[i - 1].id }); V.nextL = () => this.go('lesson', { lessonId: lvLessons[i + 1].id });
+    V.back = () => this.go('lessons');
+  }
+  if (S.view === 'words') {
+    const q = this.norm(S.search);
+    let ws = this.wordsOf(lv, S.wLesson);
+    if (S.wKind !== 'all') ws = ws.filter(w => w.k === S.wKind);
+    if (S.wUnknown) ws = ws.filter(w => !prog.known[w.id]);
+    if (q) ws = ws.filter(w => this.norm(this.label(w)).indexOf(q) >= 0 || this.norm(w.e).indexOf(q) >= 0 || this.norm(w.s).indexOf(q) >= 0);
+    V.wCount = ws.length + ' words'; V.wRows = ws.slice(0, S.wLimit).map(wordRow); V.wMore = ws.length > S.wLimit; V.showMore = () => this.setState({ wLimit: S.wLimit + 200 });
+    V.search = S.search; V.onSearch = e => this.setState({ search: e.target.value, wLimit: 120 });
+    V.lessonOpts = lessonOpts; V.wLesson = S.wLesson; V.onWLesson = e => this.setState({ wLesson: e.target.value, wLimit: 120 });
+    V.kindTabs = [['all', 'All'], ['n', 'Nouns'], ['v', 'Verbs'], ['x', 'Other']].map(k => ({ label: k[1], cls: S.wKind === k[0] ? 'on' : '', pick: () => this.setState({ wKind: k[0] }) }));
+    V.unkCls = S.wUnknown ? 'on' : ''; V.toggleUnk = () => this.setState({ wUnknown: !S.wUnknown });
+    V.noWords = ws.length === 0;
+  }
+  if (S.view === 'cards') {
+    V.lessonOpts = lessonOpts; V.cLesson = S.cLesson; V.onCLesson = e => this.setState({ cLesson: e.target.value });
+    V.dirTabs = [['de', 'German → translation'], ['tr', 'Translation → German']].map(t => ({ label: t[1], cls: S.cDir === t[0] ? 'on' : '', pick: () => this.setState({ cDir: t[0] }) }));
+    V.unkCls = S.cUnknown ? 'on' : ''; V.toggleUnk = () => this.setState({ cUnknown: !S.cUnknown });
+    V.startDeck = () => this.startCards(S.cLesson);
+    const c = S.cards; V.cSetup = !c; V.cActive = !!c && c.deck.length > 0; V.cDone = !!c && c.deck.length === 0;
+    if (c) {
+      V.cProg = c.got + ' learned · ' + c.deck.length + ' left'; V.cBar = 'width:' + (c.total ? Math.round(100 * c.got / c.total) : 100) + '%;background:' + accent;
+      V.cSummary = c.got + ' words learned' + (c.again ? ', ' + c.again + ' repeats' : '');
+      V.restart = () => this.setState({ cards: null });
+      if (c.deck.length) {
+        const w = d.words.find(x => x.id === c.deck[0]);
+        const front = S.cDir === 'de';
+        V.card = { flipped: c.flipped, front: !c.flipped, artCls: artCls(w.a), a: w.a, d: w.d, pl: w.p ? 'Pl. ' + w.p : '', e: w.e, s: w.s, showEn, showSq, lesson: this.lessonName(w.l), deFront: front, trFront: !front, flip: () => this.setState({ cards: Object.assign({}, this.state.cards, { flipped: !this.state.cards.flipped }) }), speak: () => this.speak(this.label(w)), again: () => this.cardAction(false), got: () => this.cardAction(true) };
+      }
+    }
+  }
+  if (S.view === 'grammar') {
+    V.gGroups = lvLessons.map(l => ({ dot: 'background:' + col(l.n - 1)[1], tint: 'background:' + col(l.n - 1)[0], title: 'Lektion ' + l.n + ' · ' + l.de, topics: this.grammarOf(lv, l.id).map(g => ({ t: g.t, sq: g.sq, s: g.s, open: () => this.go('topic', { topicId: g.id }) })) })).filter(g => g.topics.length);
+  }
+  if (S.view === 'topic') {
+    const g = d.grammar.find(x => x.id === S.topicId);
+    V.G = { t: g.t, sq: g.sq, s: g.s, lesson: this.lessonName(g.lesson), body: g.body.map(p => ({ p })), tables: g.tables.map(t => ({ h: t.h.map(c => ({ c })), r: t.r.map(r => ({ cells: r.map(c => ({ c })) })) })), ex: g.ex.map(e => ({ de: e[0], en: e[1], speak: () => this.speak(e[0]) })), tip: g.tip || '', hasTip: !!g.tip, n: g.q.length + ' questions' };
+    V.practiceTopic = () => this.startQuiz(this.shuffle(g.q).map(it => this.qGrammar(g, it, 'Grammar')), g.t, 'practice', 'topic');
+    V.back = () => this.go('grammar');
+  }
+  if (S.view === 'practice') {
+    V.lessonOpts = lessonOpts; V.pLesson = S.pLesson; V.onPLesson = e => this.setState({ pLesson: e.target.value });
+    const modes = [['translate', 'Translate', 'German → English / Albanian, multiple choice'], ['reverse', 'Find the German word', 'English / Albanian → German'], ['articles', 'der · die · das', 'Guess the gender of nouns'], ['spelling', 'Spelling', 'Type the German word (umlauts: ä or ae)'], ['grammar', 'Grammar gaps', 'Fill the gap in a sentence'], ['order', 'Word order', 'Build correct sentences'], ['verbs', 'Verb forms', 'Perfekt of irregular verbs'], ['plurals', 'Plurals', 'der Tisch → die Tische'], ['phrases', 'Phrases', 'Say it in German: everyday sentences'], ['listen', 'Listening', 'Hear a word, choose its meaning'], ['mistakes', 'My mistakes', 'Words you got wrong before']];
+    const bt = d.booktests || {};
+    V.bookTests = lvLessons.filter(l => bt[l.id]).map(l => { const c = col(l.n - 1); return { t: 'Test Lektion ' + l.n, s: l.de + ' · ' + bt[l.id].length + ' questions', st: 'background:' + c[0], chip: 'background:' + c[1], go: () => this.startQuiz(this.bookTest(l.id), 'Buch-Test · Lektion ' + l.n, 'practice', 'practice') }; });
+    V.hasBookTests = V.bookTests.length > 0;
+    V.lessonTests = lvLessons.map(l => ({ t: 'L' + l.n, go: () => this.startQuiz(this.buildLessonTest(l.id), 'Test · Lektion ' + l.n, 'practice', 'practice') }));
+    V.modes = modes.map((m, mi) => ({ st: 'background:' + col(mi)[0], ic: 'background:' + col(mi)[1], num: String(mi + 1), t: m[1], s: m[2], start: () => { const b = this.buildPractice(m[0], S.pLesson); this.startQuiz(b.qs, b.title + (S.pLesson !== 'all' && ['order', 'verbs', 'mistakes', 'listen'].indexOf(m[0]) < 0 && m[0] !== 'x' ? ' · ' + this.lessonName(S.pLesson) : ''), 'practice', 'practice'); } }));
+  }
+  if (S.view === 'exam') {
+    V.examHist = exams.slice().reverse().map(e => ({ t: e.t || 'Mock exam', d: e.d, s: e.s + ' / ' + e.n, pct: Math.round(100 * e.s / e.n) + '%', pass: e.s / e.n >= 0.6 ? 'Passed' : 'Not yet', cls: e.s / e.n >= 0.6 ? 'ok' : 'bad' }));
+    V.hasHist = exams.length > 0;
+    const exDefs = [[1, 'Modelltest 1'], [2, 'Modelltest 2'], [3, 'Modelltest 3'], [0, 'Zufallstest · Random']];
+    V.examCards = exDefs.map((e, i) => { const id = e[0] ? String(e[0]) : 'random'; const mine = exams.filter(x => (x.id || 'random') === id); const b = mine.reduce((m, x) => Math.max(m, Math.round(100 * x.s / x.n)), -1); const c = col(i * 2 + 1); return { t: e[1], s: e[0] ? 'Fixed set ' + lv + ' · same questions each time' : 'New mix of questions every time', best: b >= 0 ? 'Best: ' + b + '%' : 'Not taken yet', st: 'background:' + c[0], chip: 'background:' + c[1], start: () => this.startQuiz(this.buildExam(e[0]), e[1] + ' · ' + lv, 'exam', 'exam', id) }; });
+    V.startExam = V.examCards[0].start;
+    V.examParts = [['Teil 1 · Hören', '3 short audio messages (read aloud by your device)'], ['Teil 2 · Lesen', '2 texts, 8 true/false statements'], ['Teil 3 · Wortschatz', '8 vocabulary questions'], ['Teil 4 · Grammatik', '8 grammar gap fills'], ['Teil 5 · Schreiben', '3 sentences to build']].map(p => ({ t: p[0], s: p[1] }));
+  }
+  if (S.view === 'quiz' && S.quiz) {
+    const qz = S.quiz; V.qTitle = qz.title || ''; V.qEmpty = !!qz.empty; V.qBack = () => this.go(qz.back || 'practice');
+    V.qRun = !qz.empty && !qz.done; V.qDone = !qz.empty && qz.done;
+    if (!qz.empty) {
+      const n = qz.qs.length; V.qPos = 'Question ' + Math.min(qz.i + 1, n) + ' of ' + n; V.qBar = 'width:' + Math.round(100 * (qz.i + (qz.done ? 1 : 0)) / n) + '%;background:' + accent;
+      V.exam = qz.kind === 'exam';
+      if (!qz.done) {
+        const q = qz.qs[qz.i]; const checked = qz.checked; const ok = checked && qz.res[qz.i] && qz.res[qz.i].ok;
+        V.Q = { sec: q.sec || '', ask: q.ask || '', prompt: q.prompt || '', hasPrompt: !!q.prompt, sub: q.sub || '', hasSub: !!q.sub, title: q.title || '', text: q.text || '', hasText: !!q.text, listen: !!q.listen, canSay: !!q.say, say: () => this.speak(q.say || q.prompt), play: () => this.speak(q.listen), showText: S.showText && !!q.listen, listenText: q.listen || '', toggleText: () => this.setState({ showText: !S.showText }), canToggle: !!q.listen && !V.exam, isMC: q.t === 'mc', isType: q.t === 'type', isOrder: q.t === 'order', big: (q.text || q.listen || q.gid || q.t !== 'mc') ? 'small' : '' };
+        V.Q.opts = (q.opts || []).map(o => { let cls = ''; if (q.art) cls += ' art-' + artCls(o); if (qz.picked === o) cls += ' picked'; if (checked && o === q.ans) cls += ' right'; else if (checked && o === qz.picked) cls += ' wrong'; return { o, cls, pick: () => { if (this.state.quiz.checked) return; this.setState({ quiz: Object.assign({}, this.state.quiz, { picked: o }) }, () => { if (!this.isExam()) this.check(); }); } }; });
+        V.Q.typed = qz.typed; V.Q.onType = e => this.setState({ quiz: Object.assign({}, this.state.quiz, { typed: e.target.value }) }); V.Q.onKey = e => { if (e.key === 'Enter') { if (this.state.quiz.checked) this.next(); else this.check(); } };
+        V.Q.chars = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(c => ({ c, add: () => this.setState({ quiz: Object.assign({}, this.state.quiz, { typed: this.state.quiz.typed + c }) }) }));
+        V.Q.pool = (q.toks || []).map((t, i) => ({ t, used: qz.ord.indexOf(i) >= 0, cls: qz.ord.indexOf(i) >= 0 ? 'used' : '', add: () => { const o = this.state.quiz.ord; if (o.indexOf(i) >= 0 || this.state.quiz.checked) return; this.setState({ quiz: Object.assign({}, this.state.quiz, { ord: o.concat([i]) }) }); } }));
+        V.Q.built = qz.ord.map(i => q.toks[i]).join(' '); V.Q.hasBuilt = qz.ord.length > 0;
+        V.Q.undo = () => { if (this.state.quiz.checked) return; this.setState({ quiz: Object.assign({}, this.state.quiz, { ord: this.state.quiz.ord.slice(0, -1) }) }); };
+        const hasAnswer = q.t === 'mc' ? qz.picked != null : q.t === 'type' ? qz.typed.trim() !== '' : qz.ord.length === (q.toks || []).length;
+        V.Q.showCheck = !checked && (q.t !== 'mc' || V.exam); V.Q.checkLbl = V.exam ? (qz.i + 1 === n ? 'Finish exam' : 'Next') : 'Check';
+        V.Q.checkCls = hasAnswer ? '' : 'disabled'; V.Q.check = () => { if (hasAnswer) this.check(); };
+        V.Q.checked = checked; V.Q.ok = ok; V.Q.bad = checked && !ok; V.Q.answer = q.ans; V.Q.explain = q.explain || ''; V.Q.hasExplain = !!q.explain && checked && !ok;
+        V.Q.next = () => this.next(); V.Q.nextLbl = qz.i + 1 === n ? 'See results' : 'Next question';
+        V.Q.skip = () => { const z = this.state.quiz; const res = z.res.slice(); res[z.i] = { ok: false, g: '—' }; let pr = this.state.prog; if (q.wid) { const wrong = Object.assign({}, pr.wrong); wrong[q.wid] = (wrong[q.wid] || 0) + 1; pr = Object.assign({}, pr, { wrong }); } this.save({ prog: pr, quiz: Object.assign({}, z, { res, checked: true }) }); };
+        V.Q.canSkip = !checked && !V.exam;
+      } else {
+        const score = qz.res.filter(r => r && r.ok).length; const pct = Math.round(100 * score / n);
+        V.R = { score: score + ' / ' + n, pct: pct + '%', pass: pct >= 60, msg: pct >= 90 ? 'Ausgezeichnet! Excellent!' : pct >= 75 ? 'Sehr gut! Very good!' : pct >= 60 ? 'Gut gemacht – passed!' : 'Weiter üben – keep practising!', exam: qz.kind === 'exam', passTxt: pct >= 60 ? 'Passed (60% needed)' : 'Not passed yet (60% needed)', passCls: pct >= 60 ? 'ok' : 'bad' };
+        V.R.mist = qz.qs.map((q, i) => ({ q, r: qz.res[i] })).filter(x => !x.r || !x.r.ok).map(x => ({ sec: x.q.sec || '', p: x.q.prompt || x.q.ask, g: x.r ? (x.r.g || '—') : '—', a: x.q.ans }));
+        V.R.hasMist = V.R.mist.length > 0;
+        V.R.secs = []; const secs = {}; qz.qs.forEach((q, i) => { const k = q.sec || 'Questions'; secs[k] = secs[k] || [0, 0]; secs[k][1]++; if (qz.res[i] && qz.res[i].ok) secs[k][0]++; });
+        V.R.secs = Object.keys(secs).map(k => ({ k, v: secs[k][0] + ' / ' + secs[k][1], bar: 'width:' + Math.round(100 * secs[k][0] / secs[k][1]) + '%;background:' + accent }));
+        V.R.again = () => { if (qz.kind === 'exam') this.startQuiz(this.buildExam(qz.examId === 'random' ? 0 : Number(qz.examId)), qz.title, 'exam', 'exam', qz.examId); else this.startQuiz(this.shuffle(qz.qs).map(q => Object.assign({}, q, { opts: q.opts ? this.shuffle(q.opts) : q.opts })), qz.title, qz.kind, qz.back); };
+      }
+    }
+  }
+  if (S.view === 'phrases') {
+    V.lessonOpts = lessonOpts; V.pLesson = S.pLesson; V.onPLesson = e => this.setState({ pLesson: e.target.value });
+    V.phGroups = lvLessons.filter(l => S.pLesson === 'all' || l.id === S.pLesson).map(l => ({ dot: 'background:' + col(l.n - 1)[1], title: 'Lektion ' + l.n + ' · ' + l.de, items: d.phrases.filter(p => p.l === l.id).map(phraseRow) }));
+  }
+  if (S.view === 'verbs') {
+    V.vTabs = [['all', 'All'], ['A1', 'A1 only'], ['A2', 'A2 only']].map(t => ({ label: t[1], cls: S.vLevel === t[0] ? 'on' : '', pick: () => this.setState({ vLevel: t[0] }) }));
+    V.vRows = d.verbs.filter(v => S.vLevel === 'all' || v[5] === S.vLevel).map(v => ({ inf: v[0], er: 'er ' + v[1], pf: 'er ' + v[2], en: v[3], sq: v[4], showEn, showSq, lv: v[5], speak: () => this.speak(v[0] + '. er ' + v[1] + '. er ' + v[2]) }));
+    V.verbQuiz = () => { const b = this.buildPractice('verbs'); this.startQuiz(b.qs, b.title, 'practice', 'verbs'); };
+  }
+  if (S.view === 'basics') {
+    V.nums = d.numbers.map(n => ({ n: n[0], de: n[1], en: n[2], sq: n[3], showEn, showSq, speak: () => this.speak(n[1]) }));
+    V.qw = d.qwords.map(q => ({ de: q[0], en: q[1], sq: q[2], showEn, showSq, speak: () => this.speak(q[0]) }));
+    const pick = ids => ids.map(x => d.words.find(w => w.d === x)).filter(Boolean).map(wordRow);
+    V.days = pick(['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']);
+    V.months = pick(['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']);
+    V.colors = pick(['schwarz', 'weiß', 'grau', 'rot', 'blau', 'grün', 'gelb', 'braun']);
+    V.greet = pick(['Guten Morgen', 'Guten Tag', 'Guten Abend', 'Gute Nacht', 'hallo', 'tschüs', 'Auf Wiedersehen', 'Auf Wiederhören', 'danke', 'bitte', 'Entschuldigung']);
+  }
+  if (S.view === 'review') {
+    const ws = lvWords.filter(w => prog.wrong[w.id] > 0).sort((a, b) => prog.wrong[b.id] - prog.wrong[a.id]);
+    V.rRows = ws.map(wordRow); V.rEmpty = ws.length === 0; V.rCount = ws.length + ' words';
+    V.rQuiz = () => { const b = this.buildPractice('mistakes'); this.startQuiz(b.qs, b.title, 'practice', 'review'); };
+    V.rCards = () => this.startCards('all', ws);
+    V.resetLbl = S.resetArm ? 'Tap again to erase all progress' : 'Reset all progress';
+    V.reset = () => { if (!S.resetArm) { this.setState({ resetArm: true }); return; } this.save({ resetArm: false, prog: { known: {}, wrong: {}, exams: {}, days: {}, answered: 0 } }); };
+    V.answered = String(prog.answered || 0);
+  }
+  return V;
+}
+}
+
+</script>
+</body>
+</html>
