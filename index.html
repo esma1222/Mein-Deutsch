@@ -179,7 +179,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <sc-if value="{{ syncOn }}" hint-placeholder-val="{{ true }}">
 <section class="card row" style="gap: 10px">
 <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 14px">☁️ Progress synced as <strong>{{ userEmail }}</strong> · {{ syncMsg }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ signOut }}">Sign out</button></sc-if>
-<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}"><label for="authmail" class="kicker" style="width: 100%">Sign in to keep your progress on every device</label><input id="authmail" class="input" type="email" autocomplete="email" placeholder="you@example.com" value="{{ authEmail }}" onChange="{{ onAuthEmail }}" onKeyDown="{{ onAuthKey }}"><button class="btn" onClick="{{ sendLink }}">Send sign-in link</button><sc-if value="{{ authSent }}"><label for="authcode" class="kicker" style="width: 100%">Or type the 6-digit code from the e-mail</label><input id="authcode" class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" value="{{ authCode }}" onChange="{{ onAuthCode }}" onKeyDown="{{ onCodeKey }}"><button class="btn ghost" onClick="{{ verifyCode }}">Sign in</button></sc-if><sc-if value="{{ hasAuthMsg }}"><span class="muted" style="font-size: 14px; width: 100%">{{ authMsg }}</span></sc-if></sc-if>
+<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}"><label for="authmail" class="kicker" style="width: 100%">Sign in to keep your progress on every device</label><input id="authmail" class="input" type="email" autocomplete="email" placeholder="you@example.com" value="{{ authEmail }}" onChange="{{ onAuthEmail }}" onKeyDown="{{ onAuthKey }}"><button class="btn" onClick="{{ sendLink }}">Send sign-in link</button><sc-if value="{{ authSent }}"><label for="authcode" class="kicker" style="width: 100%">6-digit code (if the e-mail has one)</label><input id="authcode" class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" value="{{ authCode }}" onChange="{{ onAuthCode }}" onKeyDown="{{ onCodeKey }}"><button class="btn ghost" onClick="{{ verifyCode }}">Sign in</button></sc-if><sc-if value="{{ hasAuthMsg }}"><span class="muted" style="font-size: 14px; width: 100%">{{ authMsg }}</span></sc-if></sc-if>
 </section>
 </sc-if>
 <section class="hero">
@@ -442,7 +442,7 @@ async sendLink() {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ authMsg: 'Please enter a valid e-mail address.' }); return; }
   this.setState({ authMsg: 'Sending…' });
   const { error } = await this.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
-  this.setState({ authSent: !error, authMsg: error ? 'Could not send the link: ' + error.message : 'Check your inbox: open the link in this browser, or type the code here (best for the installed phone app).' });
+  this.setState({ authSent: !error, authMsg: error ? 'Could not send the link: ' + error.message : 'E-mail sent. Open the link in it on this phone. If the e-mail shows a 6-digit code, you can type it below instead.' });
 }
 
 async verifyCode() {
