@@ -10,6 +10,7 @@ lessons, vocabulary, flashcards, grammar, exercises, mock exams and a mistakes l
 - `_runtime/` – the small React runtime the page runs on
 - `config.js` – Supabase URL and publishable key
 - `supabase/migrations/` – the database schema
+- `manifest.webmanifest`, `sw.js`, `icons/` – the phone app (install to home screen, offline use)
 
 ## Running it
 
@@ -20,6 +21,16 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. Opening `index.html` straight from disk does not work, because the browser blocks the data file.
+
+## On a phone
+
+The layout adapts to phone screens. To install it like an app, open the site on the phone and:
+
+- **iPhone (Safari):** Share → *Add to Home Screen*
+- **Android (Chrome):** menu ⋮ → *Install app* / *Add to Home screen*
+
+It then opens full screen with its own icon. After the first visit it also works offline
+(progress syncs again when the phone is back online). Installing needs the site to be served over HTTPS.
 
 ## Progress and sync
 
@@ -35,3 +46,8 @@ The `progress` table has row-level security: each signed-in user can only read a
 In the Supabase dashboard under Authentication → URL Configuration, set the **Site URL** to the address
 where the app is hosted, and add that address (and `http://localhost:8000` for local testing) to
 **Redirect URLs**. Otherwise the sign-in link in the e-mail will point to the wrong place.
+
+On an iPhone the installed app and Safari keep separate storage, so a sign-in link opened from the
+e-mail signs in Safari, not the installed app. For that case the app also accepts the 6-digit code from
+the e-mail. Supabase only puts the code in the e-mail if the template asks for it: under
+Authentication → Emails → **Magic Link**, add a line such as `Your code: {{ .Token }}` to the template.
