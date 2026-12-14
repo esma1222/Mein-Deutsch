@@ -275,12 +275,16 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <h1 style="font-size: 30px">{{ G.t }}</h1>
 <div class="tr sq">{{ G.sq }}</div>
 <p style="margin: 0; font-size: 18px; font-weight: 600">{{ G.s }}</p>
+<sc-if value="{{ G.hasSsq }}"><div class="tip" style="background: #EDF0F5; color: #2F3E5C"><strong>Shqip · </strong>{{ G.ssq }}</div></sc-if>
+<div class="kicker">Explanation · Erklärung</div>
 <sc-for list="{{ G.body }}" as="b" hint-placeholder-count="2"><p style="margin: 0; line-height: 1.6">{{ b.p }}</p></sc-for>
-<sc-for list="{{ G.tables }}" as="t" hint-placeholder-count="1"><div class="tbl"><table><thead><tr><sc-for list="{{ t.h }}" as="h"><th>{{ h.c }}</th></sc-for></tr></thead><tbody><sc-for list="{{ t.r }}" as="r"><tr><sc-for list="{{ r.cells }}" as="c"><td>{{ c.c }}</td></sc-for></tr></sc-for></tbody></table></div></sc-for>
+<sc-for list="{{ G.tables }}" as="t" hint-placeholder-count="1"><sc-if value="{{ t.hasTitle }}"><div style="font-weight: 700; font-size: 15px; margin-bottom: -6px">{{ t.title }}</div></sc-if><div class="tbl"><table><thead><tr><sc-for list="{{ t.h }}" as="h"><th>{{ h.c }}</th></sc-for></tr></thead><tbody><sc-for list="{{ t.r }}" as="r"><tr><sc-for list="{{ r.cells }}" as="c"><td>{{ c.c }}</td></sc-for></tr></sc-for></tbody></table></div></sc-for>
 <div class="kicker">Examples</div>
-<div><sc-for list="{{ G.ex }}" as="e" hint-placeholder-count="2"><div class="ex"><button class="ico" onClick="{{ e.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div style="display: flex; flex-direction: column"><strong>{{ e.de }}</strong><span class="tr">{{ e.en }}</span></div></div></sc-for></div>
+<div><sc-for list="{{ G.ex }}" as="e" hint-placeholder-count="2"><div class="ex"><button class="ico" onClick="{{ e.speak }}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg></button><div style="display: flex; flex-direction: column"><strong>{{ e.de }}</strong><sc-if value="{{ e.showEn }}"><span class="tr">{{ e.en }}</span></sc-if><sc-if value="{{ e.showSq }}"><span class="tr sq">{{ e.sq }}</span></sc-if></div></div></sc-for></div>
+<sc-if value="{{ G.hasMistakes }}"><div class="kicker">Common mistakes · Häufige Fehler</div><div style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ G.mistakes }}" as="m" hint-placeholder-count="3"><div style="background: #FAF7F2; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px"><span class="bad" style="text-decoration: line-through">✗ {{ m.wrong }}</span><strong class="ok">✓ {{ m.right }}</strong><span class="muted" style="font-size: 14px">{{ m.why }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ G.hasExtra }}"><div class="kicker">Beyond the book · Mehr wissen</div><div style="display: flex; flex-direction: column; gap: 10px; background: var(--accSoft); border-radius: 14px; padding: 16px"><sc-for list="{{ G.extra }}" as="x" hint-placeholder-count="3"><p style="margin: 0; line-height: 1.6"><sc-if value="{{ x.hasLabel }}"><strong>{{ x.label }}: </strong></sc-if>{{ x.text }}</p></sc-for></div></sc-if>
 <sc-if value="{{ G.hasTip }}"><div class="tip"><strong>Tip · </strong>{{ G.tip }}</div></sc-if>
-<div><button class="btn" onClick="{{ practiceTopic }}">Practise this topic ({{ G.n }})</button></div>
+<div class="row"><button class="btn" onClick="{{ practiceTopic }}">Practise this topic ({{ G.n }})</button><button class="btn ghost" onClick="{{ practiceQuick }}">Quick round (10)</button></div>
 </section>
 </sc-if>
 
@@ -530,7 +534,11 @@ qTranslate(w, pool, sec) { const ans = this.tr(w); const opts = this.shuffle([an
 qReverse(w, pool, sec) { const ans = this.label(w); const opts = this.shuffle([ans].concat(this.distract(ans, pool.filter(x => x.k === w.k), 3, x => this.label(x)))); return { t: 'mc', sec, ask: 'Which German word is it?', prompt: this.tr(w), opts, ans, wid: w.id }; }
 qArticle(w, sec) { return { t: 'mc', sec, ask: 'der, die or das?', prompt: w.d, sub: this.tr(w), opts: ['der', 'die', 'das'], ans: w.a, wid: w.id, art: true }; }
 qType(w, sec) { return { t: 'type', sec, ask: w.a ? 'Write the German word with its article' : 'Write the German word', prompt: this.tr(w), ans: this.label(w), wid: w.id }; }
-qGrammar(g, item, sec) { return { t: 'mc', sec, ask: g.t, prompt: item[0], opts: this.shuffle([item[1]].concat(item[2])), ans: item[1], gid: g.id, explain: g.s }; }
+qGrammar(g, item, sec) { return { t: 'mc', sec, ask: g.t, prompt: item[0], opts: this.shuffle([item[1]].concat(item[2])), ans: item[1], gid: g.id, explain: item[3] || g.s, always: !!item[3] }; }
+qGrammarType(g, item, sec) { return { t: 'type', sec, ask: g.t + ' · type the missing word', prompt: item[0], ans: item[1], alts: item[2] || [], gid: g.id, explain: item[3] || g.s, always: !!item[3] }; }
+qGrammarOrder(g, o, sec) { return Object.assign(this.qOrder(o, sec), { ask: g.t + ' · put the words in order', gid: g.id, explain: g.s }); }
+topicQs(g) { return (g.q || []).map(it => ['q', it]).concat((g.tq || []).map(it => ['t', it]), (g.oq || []).map(it => ['o', it])).map(x => ({ k: x[0], it: x[1], g })); }
+mixTopic(items) { return this.shuffle(items).map(x => x.k === 'q' ? this.qGrammar(x.g, x.it, 'Grammar') : x.k === 't' ? this.qGrammarType(x.g, x.it, 'Grammar') : this.qGrammarOrder(x.g, x.it, 'Grammar')); }
 qOrder(o, sec) { const toks = o[0].split('|'); let sh = this.shuffle(toks); if (sh.join(' ') === toks.join(' ')) sh = toks.slice().reverse(); return { t: 'order', sec, ask: 'Put the words in the right order', prompt: '', toks: sh, ans: o[1] }; }
 qReading(r, item, sec) { return { t: 'mc', sec, ask: 'Richtig oder falsch?', title: r.title, text: r.text, prompt: item[0], opts: ['Richtig', 'Falsch'], ans: item[1] ? 'Richtig' : 'Falsch' }; }
 qListen(l, sec) { return { t: 'mc', sec, ask: 'Listen and choose the answer', listen: l[0], prompt: l[1], opts: this.shuffle([l[2]].concat(l[3])), ans: l[2] }; }
@@ -562,7 +570,7 @@ buildPractice(mode, lessonId) {
   if (mode === 'reverse') { title = 'German word'; qs = this.sample(words, 10).map(w => this.qReverse(w, pool, 'Vocabulary')); }
   if (mode === 'articles') { title = 'der · die · das'; qs = this.sample(words.filter(w => w.k === 'n' && w.a !== 'der/die'), 12).map(w => this.qArticle(w, 'Articles')); }
   if (mode === 'spelling') { title = 'Spelling'; qs = this.sample(words.filter(w => w.d.length < 28), 8).map(w => this.qType(w, 'Spelling')); }
-  if (mode === 'grammar') { title = 'Grammar'; const items = []; this.grammarOf(lv, lessonId).forEach(g => g.q.forEach(it => items.push([g, it]))); qs = this.sample(items, 10).map(x => this.qGrammar(x[0], x[1], 'Grammar')); }
+  if (mode === 'grammar') { title = 'Grammar'; const items = []; this.grammarOf(lv, lessonId).forEach(g => items.push.apply(items, this.topicQs(g).filter(x => x.k !== 'o'))); qs = this.mixTopic(this.sample(items, 10)); }
   if (mode === 'order') { title = 'Word order'; qs = this.sample(d.order[lv], 6).map(o => this.qOrder(o, 'Sentences')); }
   if (mode === 'verbs') { title = 'Verb forms'; const vs = d.verbs.filter(v => lv === 'A2' || v[5] === 'A1'); qs = this.sample(vs, 10).map(v => this.qVerb(v, vs, 'Verbs')); }
   if (mode === 'plurals') { title = 'Plurals'; qs = this.sample(words.filter(w => w.k === 'n' && w.p && w.p !== '–' && w.p !== w.d && w.a !== 'der/die'), 10).map(w => this.qPlural(w, 'Plural')); }
@@ -609,7 +617,7 @@ given() { const qz = this.state.quiz, q = this.curQ(); if (q.t === 'mc') return 
 isRight(q, g) {
   if (g == null) return false;
   if (q.t === 'mc') return g === q.ans;
-  if (q.t === 'type') return this.norm(q.ans) === this.norm(g);
+  if (q.t === 'type') return [q.ans].concat(q.alts || []).some(a => this.norm(a) === this.norm(g));
   return this.norm(g) === this.norm(q.ans);
 }
 check() {
@@ -760,8 +768,13 @@ renderVals() {
   }
   if (S.view === 'topic') {
     const g = d.grammar.find(x => x.id === S.topicId);
-    V.G = { t: g.t, sq: g.sq, s: g.s, lesson: this.lessonName(g.lesson), body: g.body.map(p => ({ p })), tables: g.tables.map(t => ({ h: t.h.map(c => ({ c })), r: t.r.map(r => ({ cells: r.map(c => ({ c })) })) })), ex: g.ex.map(e => ({ de: e[0], en: e[1], speak: () => this.speak(e[0]) })), tip: g.tip || '', hasTip: !!g.tip, n: g.q.length + ' questions' };
-    V.practiceTopic = () => this.startQuiz(this.shuffle(g.q).map(it => this.qGrammar(g, it, 'Grammar')), g.t, 'practice', 'topic');
+    V.G = { t: g.t, sq: g.sq, s: g.s, lesson: this.lessonName(g.lesson), body: g.body.map(p => ({ p })), tables: g.tables.map(t => ({ h: t.h.map(c => ({ c })), r: t.r.map(r => ({ cells: r.map(c => ({ c })) })) })), ex: g.ex.map(e => ({ de: e[0], en: e[1], sq: e[2] || '', showEn: showEn || !e[2], showSq: showSq && !!e[2], speak: () => this.speak(e[0]) })), tip: g.tip || '', hasTip: !!g.tip, n: this.topicQs(g).length + ' questions',
+      ssq: g.ssq || '', hasSsq: !!g.ssq && showSq,
+      mistakes: (g.mistakes || []).map(m => ({ wrong: m[0], right: m[1], why: m[2] })), hasMistakes: !!(g.mistakes && g.mistakes.length),
+      extra: (g.extra || []).map(x => { const m = x.match(/^([^:]{2,40}):\s+(.*)$/); return m ? { hasLabel: true, label: m[1], text: m[2] } : { hasLabel: false, label: '', text: x }; }), hasExtra: !!(g.extra && g.extra.length) };
+    { V.G.tables = g.tables.map(t => ({ title: t.title || '', hasTitle: !!t.title, h: t.h.map(c => ({ c })), r: t.r.map(r => ({ cells: r.map(c => ({ c })) })) })); }
+    V.practiceTopic = () => this.startQuiz(this.mixTopic(this.topicQs(g)), g.t, 'practice', 'topic');
+    V.practiceQuick = () => this.startQuiz(this.mixTopic(this.sample(this.topicQs(g), 10)), g.t + ' · quick', 'practice', 'topic');
     V.back = () => this.go('grammar');
   }
   if (S.view === 'practice') {
@@ -799,7 +812,7 @@ renderVals() {
         const hasAnswer = q.t === 'mc' ? qz.picked != null : q.t === 'type' ? qz.typed.trim() !== '' : qz.ord.length === (q.toks || []).length;
         V.Q.showCheck = !checked && (q.t !== 'mc' || V.exam); V.Q.checkLbl = V.exam ? (qz.i + 1 === n ? 'Finish exam' : 'Next') : 'Check';
         V.Q.checkCls = hasAnswer ? '' : 'disabled'; V.Q.check = () => { if (hasAnswer) this.check(); };
-        V.Q.checked = checked; V.Q.ok = ok; V.Q.bad = checked && !ok; V.Q.answer = q.ans; V.Q.explain = q.explain || ''; V.Q.hasExplain = !!q.explain && checked && !ok;
+        V.Q.checked = checked; V.Q.ok = ok; V.Q.bad = checked && !ok; V.Q.answer = q.ans; V.Q.explain = q.explain || ''; V.Q.hasExplain = !!q.explain && checked && (!ok || !!q.always);
         V.Q.next = () => this.next(); V.Q.nextLbl = qz.i + 1 === n ? 'See results' : 'Next question';
         V.Q.skip = () => { const z = this.state.quiz; const res = z.res.slice(); res[z.i] = { ok: false, g: '—' }; let pr = this.state.prog; if (q.wid) { const wrong = Object.assign({}, pr.wrong); wrong[q.wid] = (wrong[q.wid] || 0) + 1; pr = Object.assign({}, pr, { wrong }); } this.save({ prog: pr, quiz: Object.assign({}, z, { res, checked: true }) }); };
         V.Q.canSkip = !checked && !V.exam;
