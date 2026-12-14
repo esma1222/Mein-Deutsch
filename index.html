@@ -12,6 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Mein Deutsch">
+<script>window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; window.dispatchEvent(new Event('md-install-ready')); });</script>
 <script>if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));</script>
 <title>Deutsch lernen – A1 &amp; A2</title>
 <script src="./_runtime/react.js"></script>
@@ -172,6 +173,9 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 <!-- HOME -->
 <sc-if value="{{ is_home }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ canInstall }}" hint-placeholder-val="{{ false }}">
+<section class="card row" style="gap: 10px; background: var(--accSoft)"><span style="font-size: 15px"><strong>Install Mein Deutsch on this phone</strong><br><span class="muted" style="font-size: 14px">Opens full screen from your home screen and works offline.</span></span><button class="btn" style="margin-left: auto" onClick="{{ install }}">Install app</button></section>
+</sc-if>
 <sc-if value="{{ syncOn }}" hint-placeholder-val="{{ true }}">
 <section class="card row" style="gap: 10px">
 <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 14px">☁️ Progress synced as <strong>{{ userEmail }}</strong> · {{ syncMsg }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ signOut }}">Sign out</button></sc-if>
@@ -449,10 +453,20 @@ async verifyCode() {
   this.setState(error ? { authMsg: 'That code did not work: ' + error.message } : { authMsg: '', authCode: '', authSent: false });
 }
 
+async install() {
+  const p = window.__installPrompt; if (!p) return;
+  p.prompt();
+  try { await p.userChoice; } catch (e) {}
+  window.__installPrompt = null; this.setState({ canInstall: false });
+}
+
 async signOut() { if (this.sb) await this.sb.auth.signOut(); this.setState({ user: null, syncMsg: '', authMsg: '' }); }
 
 componentDidMount() {
   this.initSync();
+  const ready = () => this.setState({ canInstall: !!window.__installPrompt });
+  ready(); window.addEventListener('md-install-ready', ready);
+  window.addEventListener('appinstalled', () => { window.__installPrompt = null; this.setState({ canInstall: false }); });
   try { const raw = window.localStorage.getItem('deutsch-lernen-v1'); if (raw) { const p = JSON.parse(raw); this.setState({ prog: Object.assign({ known: {}, wrong: {}, exams: {}, days: {}, answered: 0 }, p.prog || {}), level: p.level || 'A1', lang: p.lang || 'both' }); } } catch (e) {}
   fetch('./assets/9af46b886407eadfe404eb5ac905bf93.json').then(r => r.json()).then(d => this.setState({ data: d })).catch(e => this.setState({ err: String(e) }));
 }
@@ -656,7 +670,7 @@ renderVals() {
   const lessonOpts = [{ v: 'all', t: 'All lessons (' + lv + ')' }].concat(lvLessons.map(l => ({ v: l.id, t: 'L' + l.n + ' · ' + l.de })));
 
   const signedIn = !!S.user;
-  const V = Object.assign(base, { syncOn: !!this.sb, signedIn, signedOut: !signedIn, userEmail: S.user ? S.user.email : '', syncMsg: S.syncMsg || 'up to date', authEmail: S.authEmail, onAuthEmail: e => this.setState({ authEmail: e.target.value }), onAuthKey: e => { if (e.key === 'Enter') this.sendLink(); }, sendLink: () => this.sendLink(), signOut: () => this.signOut(), authSent: !!S.authSent, authCode: S.authCode, onAuthCode: e => this.setState({ authCode: e.target.value }), onCodeKey: e => { if (e.key === 'Enter') this.verifyCode(); }, verifyCode: () => this.verifyCode(), authMsg: S.authMsg, hasAuthMsg: !!S.authMsg, savedWhere: signedIn ? 'Your progress is saved in this browser and synced to your account.' : 'Your progress is saved in this browser. Sign in on the Home page to sync it.', lvCls: lv === 'A1' ? 'lv-a1' : 'lv-a2', accent, levelTabs, langTabs, nav, lvName: lv === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary', showEn, showSq });
+  const V = Object.assign(base, { canInstall: !!S.canInstall, install: () => this.install(), syncOn: !!this.sb, signedIn, signedOut: !signedIn, userEmail: S.user ? S.user.email : '', syncMsg: S.syncMsg || 'up to date', authEmail: S.authEmail, onAuthEmail: e => this.setState({ authEmail: e.target.value }), onAuthKey: e => { if (e.key === 'Enter') this.sendLink(); }, sendLink: () => this.sendLink(), signOut: () => this.signOut(), authSent: !!S.authSent, authCode: S.authCode, onAuthCode: e => this.setState({ authCode: e.target.value }), onCodeKey: e => { if (e.key === 'Enter') this.verifyCode(); }, verifyCode: () => this.verifyCode(), authMsg: S.authMsg, hasAuthMsg: !!S.authMsg, savedWhere: signedIn ? 'Your progress is saved in this browser and synced to your account.' : 'Your progress is saved in this browser. Sign in on the Home page to sync it.', lvCls: lv === 'A1' ? 'lv-a1' : 'lv-a2', accent, levelTabs, langTabs, nav, lvName: lv === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary', showEn, showSq });
   ['home', 'lessons', 'lesson', 'words', 'cards', 'grammar', 'topic', 'practice', 'quiz', 'exam', 'phrases', 'verbs', 'basics', 'review'].forEach(k => V['is_' + k] = S.view === k);
 
   // HOME

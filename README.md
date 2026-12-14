@@ -27,7 +27,8 @@ Then open http://localhost:8000. Opening `index.html` straight from disk does no
 The layout adapts to phone screens. To install it like an app, open the site on the phone and:
 
 - **iPhone (Safari):** Share → *Add to Home Screen*
-- **Android (Chrome):** menu ⋮ → *Install app* / *Add to Home screen*
+- **Android (Chrome):** tap **Install app** on the Home page (or menu ⋮ → *Install app*). On Android the
+  installed app shares sign-in with Chrome, so the e-mail sign-in link works there too.
 
 It then opens full screen with its own icon. After the first visit it also works offline
 (progress syncs again when the phone is back online). Installing needs the site to be served over HTTPS.
