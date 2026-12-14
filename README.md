@@ -35,20 +35,18 @@ It then opens full screen with its own icon. After the first visit it also works
 
 ## Progress and sync
 
-Progress is always kept in the browser (`localStorage`). On the Home page a learner can sign in with an
-e-mail link; from then on progress, level and language are also saved to the `progress` table in
-Supabase and loaded on any other device. On first sign-in the browser's progress and the account's
-progress are merged.
+Progress is always kept in the browser (`localStorage`). On the Home page a learner can create an
+account with e-mail and password and sign in; from then on progress, level and language are also saved
+to the `progress` table in Supabase and loaded on any other device. On first sign-in the browser's
+progress and the account's progress are merged.
+
+Creating an account sends one confirmation e-mail. Tapping its link confirms the account; after that the
+learner signs in with the password in the app, no further e-mails needed.
 
 The `progress` table has row-level security: each signed-in user can only read and write their own row.
 
-### Supabase settings to check
+### Supabase settings (optional)
 
-In the Supabase dashboard under Authentication → URL Configuration, set the **Site URL** to the address
-where the app is hosted, and add that address (and `http://localhost:8000` for local testing) to
-**Redirect URLs**. Otherwise the sign-in link in the e-mail will point to the wrong place.
-
-On an iPhone the installed app and Safari keep separate storage, so a sign-in link opened from the
-e-mail signs in Safari, not the installed app. For that case the app also accepts the 6-digit code from
-the e-mail. Supabase only puts the code in the e-mail if the template asks for it: under
-Authentication → Emails → **Magic Link**, add a line such as `Your code: {{ .Token }}` to the template.
+In the Supabase dashboard under Authentication → URL Configuration, setting the **Site URL** to the
+hosted address (https://mein-deutsch-three.vercel.app) makes the confirmation link open the app instead
+of an error page. Sign-in works either way.

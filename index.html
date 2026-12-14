@@ -179,7 +179,7 @@ button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 <sc-if value="{{ syncOn }}" hint-placeholder-val="{{ true }}">
 <section class="card row" style="gap: 10px">
 <sc-if value="{{ signedIn }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 14px">☁️ Progress synced as <strong>{{ userEmail }}</strong> · {{ syncMsg }}</span><button class="btn ghost" style="margin-left: auto" onClick="{{ signOut }}">Sign out</button></sc-if>
-<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}"><label for="authmail" class="kicker" style="width: 100%">Sign in to keep your progress on every device</label><input id="authmail" class="input" type="email" autocomplete="email" placeholder="you@example.com" value="{{ authEmail }}" onChange="{{ onAuthEmail }}" onKeyDown="{{ onAuthKey }}"><button class="btn" onClick="{{ sendLink }}">Send sign-in link</button><sc-if value="{{ authSent }}"><label for="authcode" class="kicker" style="width: 100%">6-digit code (if the e-mail has one)</label><input id="authcode" class="input" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" value="{{ authCode }}" onChange="{{ onAuthCode }}" onKeyDown="{{ onCodeKey }}"><button class="btn ghost" onClick="{{ verifyCode }}">Sign in</button></sc-if><sc-if value="{{ hasAuthMsg }}"><span class="muted" style="font-size: 14px; width: 100%">{{ authMsg }}</span></sc-if></sc-if>
+<sc-if value="{{ signedOut }}" hint-placeholder-val="{{ true }}"><label for="authmail" class="kicker" style="width: 100%">Sign in to keep your progress on every device</label><input id="authmail" class="input" type="email" autocomplete="email" placeholder="you@example.com" value="{{ authEmail }}" onChange="{{ onAuthEmail }}"><input id="authpass" class="input" type="password" autocomplete="current-password" placeholder="Password (at least 6 characters)" value="{{ authPass }}" onChange="{{ onAuthPass }}" onKeyDown="{{ onAuthKey }}"><div class="row" style="width: 100%; gap: 8px"><button class="btn" onClick="{{ signIn }}">Sign in</button><button class="btn ghost" onClick="{{ signUp }}">Create account</button></div><sc-if value="{{ hasAuthMsg }}"><span class="muted" style="font-size: 14px; width: 100%">{{ authMsg }}</span></sc-if></sc-if>
 </section>
 </sc-if>
 <section class="hero">
@@ -389,7 +389,7 @@ state = {
   cards: null, cLesson: 'all', cDir: 'de', cUnknown: false,
   quiz: null, showText: false, resetArm: false,
   prog: { known: {}, wrong: {}, exams: {}, days: {}, answered: 0 },
-  user: null, authEmail: '', authMsg: '', syncMsg: '', authSent: false, authCode: ''
+  user: null, authEmail: '', authMsg: '', syncMsg: '', authPass: ''
 };
 
 // ---------- Supabase sync ----------
@@ -436,21 +436,32 @@ async push() {
   this.setState({ syncMsg: error ? 'sync failed: ' + error.message : 'saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
 }
 
-async sendLink() {
-  const email = (this.state.authEmail || '').trim();
-  if (!this.sb) { this.setState({ authMsg: 'Sync is not available right now.' }); return; }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ authMsg: 'Please enter a valid e-mail address.' }); return; }
-  this.setState({ authMsg: 'Sending…' });
-  const { error } = await this.sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } });
-  this.setState({ authSent: !error, authMsg: error ? 'Could not send the link: ' + error.message : 'E-mail sent. Open the link in it on this phone. If the e-mail shows a 6-digit code, you can type it below instead.' });
+authInput() {
+  const email = (this.state.authEmail || '').trim(); const password = this.state.authPass || '';
+  if (!this.sb) { this.setState({ authMsg: 'Sync is not available right now.' }); return null; }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { this.setState({ authMsg: 'Please enter a valid e-mail address.' }); return null; }
+  if (password.length < 6) { this.setState({ authMsg: 'The password needs at least 6 characters.' }); return null; }
+  return { email, password };
 }
 
-async verifyCode() {
-  const email = (this.state.authEmail || '').trim(); const token = (this.state.authCode || '').replace(/\s/g, '');
-  if (!this.sb || !token) return;
-  this.setState({ authMsg: 'Checking…' });
-  const { error } = await this.sb.auth.verifyOtp({ email, token, type: 'email' });
-  this.setState(error ? { authMsg: 'That code did not work: ' + error.message } : { authMsg: '', authCode: '', authSent: false });
+async signIn() {
+  const c = this.authInput(); if (!c) return;
+  this.setState({ authMsg: 'Signing in…' });
+  const { error } = await this.sb.auth.signInWithPassword(c);
+  if (!error) { this.setState({ authMsg: '', authPass: '' }); return; }
+  const m = /confirm/i.test(error.message) ? 'Please confirm your e-mail first: tap the link in the e-mail we sent you (the page it opens may show an error, that is fine), then tap Sign in again.'
+    : /invalid/i.test(error.message) ? 'Wrong e-mail or password. New here? Tap Create account.' : 'Could not sign in: ' + error.message;
+  this.setState({ authMsg: m });
+}
+
+async signUp() {
+  const c = this.authInput(); if (!c) return;
+  this.setState({ authMsg: 'Creating your account…' });
+  const { data, error } = await this.sb.auth.signUp(Object.assign({}, c, { options: { emailRedirectTo: window.location.origin + window.location.pathname } }));
+  if (error) { this.setState({ authMsg: 'Could not create the account: ' + error.message }); return; }
+  if (data && data.session) { this.setState({ authMsg: '', authPass: '' }); return; }
+  if (data && data.user && data.user.identities && data.user.identities.length === 0) { this.setState({ authMsg: 'This e-mail already has an account. Tap Sign in.' }); return; }
+  this.setState({ authMsg: 'Almost done: we sent you an e-mail. Tap the link in it to confirm (the page it opens may show an error, that is fine). Then come back here and tap Sign in.' });
 }
 
 async install() {
@@ -460,7 +471,7 @@ async install() {
   window.__installPrompt = null; this.setState({ canInstall: false });
 }
 
-async signOut() { if (this.sb) await this.sb.auth.signOut(); this.setState({ user: null, syncMsg: '', authMsg: '' }); }
+async signOut() { if (this.sb) await this.sb.auth.signOut(); this.setState({ user: null, syncMsg: '', authMsg: '', authPass: '' }); }
 
 componentDidMount() {
   this.initSync();
@@ -670,7 +681,7 @@ renderVals() {
   const lessonOpts = [{ v: 'all', t: 'All lessons (' + lv + ')' }].concat(lvLessons.map(l => ({ v: l.id, t: 'L' + l.n + ' · ' + l.de })));
 
   const signedIn = !!S.user;
-  const V = Object.assign(base, { canInstall: !!S.canInstall, install: () => this.install(), syncOn: !!this.sb, signedIn, signedOut: !signedIn, userEmail: S.user ? S.user.email : '', syncMsg: S.syncMsg || 'up to date', authEmail: S.authEmail, onAuthEmail: e => this.setState({ authEmail: e.target.value }), onAuthKey: e => { if (e.key === 'Enter') this.sendLink(); }, sendLink: () => this.sendLink(), signOut: () => this.signOut(), authSent: !!S.authSent, authCode: S.authCode, onAuthCode: e => this.setState({ authCode: e.target.value }), onCodeKey: e => { if (e.key === 'Enter') this.verifyCode(); }, verifyCode: () => this.verifyCode(), authMsg: S.authMsg, hasAuthMsg: !!S.authMsg, savedWhere: signedIn ? 'Your progress is saved in this browser and synced to your account.' : 'Your progress is saved in this browser. Sign in on the Home page to sync it.', lvCls: lv === 'A1' ? 'lv-a1' : 'lv-a2', accent, levelTabs, langTabs, nav, lvName: lv === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary', showEn, showSq });
+  const V = Object.assign(base, { canInstall: !!S.canInstall, install: () => this.install(), syncOn: !!this.sb, signedIn, signedOut: !signedIn, userEmail: S.user ? S.user.email : '', syncMsg: S.syncMsg || 'up to date', authEmail: S.authEmail, onAuthEmail: e => this.setState({ authEmail: e.target.value }), onAuthPass: e => this.setState({ authPass: e.target.value }), authPass: S.authPass, onAuthKey: e => { if (e.key === 'Enter') this.signIn(); }, signIn: () => this.signIn(), signUp: () => this.signUp(), signOut: () => this.signOut(), authMsg: S.authMsg, hasAuthMsg: !!S.authMsg, savedWhere: signedIn ? 'Your progress is saved in this browser and synced to your account.' : 'Your progress is saved in this browser. Sign in on the Home page to sync it.', lvCls: lv === 'A1' ? 'lv-a1' : 'lv-a2', accent, levelTabs, langTabs, nav, lvName: lv === 'A1' ? 'A1 · Beginner' : 'A2 · Elementary', showEn, showSq });
   ['home', 'lessons', 'lesson', 'words', 'cards', 'grammar', 'topic', 'practice', 'quiz', 'exam', 'phrases', 'verbs', 'basics', 'review'].forEach(k => V['is_' + k] = S.view === k);
 
   // HOME
